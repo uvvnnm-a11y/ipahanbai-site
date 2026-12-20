@@ -277,7 +277,7 @@ html{scroll-behavior:auto}
 
 <div class="hero">
 <div>
-<span class="status"><span class="dot"></span>営業中・注文受付中</span>
+<span class="status" id="support-status"><span class="dot"></span>営業中・注文受付中</span>
 <h1>IPA販売所</h1>
 <p class="lead"><b>1個100円〜</b>、<b>動作保証</b>つき、導入は<b>iPhoneだけで完結</b>。このサイトで商品を選んで、そのまま注文できます。はじめての方には導入ガイドとサポート付きです。</p>
 <div class="hero-actions">
@@ -726,6 +726,10 @@ productState.categories = data.categories;
 renderFilters();
 renderProducts();
 applyStats(products);
+if (data.supportStatus && data.supportStatus.label) {
+var el = document.getElementById("support-status");
+if (el) el.textContent = data.supportStatus.label + (data.supportStatus.key === "available" ? "・注文受付中" : "・ご購入は自販機をご利用ください");
+}
 var when = "";
 if (data.updatedAt) {
 var d = new Date(data.updatedAt);
