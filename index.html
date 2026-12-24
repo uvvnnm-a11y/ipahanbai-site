@@ -478,7 +478,7 @@ html{scroll-behavior:auto}
 </div>
 <div class="drawer-foot" id="drawer-foot" hidden>
 <button class="btn primary" type="button" id="submit-order">注文してPayPayで支払う</button>
-<p class="note" id="order-result">注文するとPayPayの支払いリンクが表示されます。<br>支払い後、運営がDiscordで連絡します。</p>
+<p class="note" id="order-result">注文するとPayPayの支払いリンクが表示されます。<br>支払い後、下のリンクから運営とフレンドになって、DMで取引してください。</p>
 </div>
 </aside>
 
@@ -850,7 +850,7 @@ fetch("https://bot-production-ef67d1d6.up.railway.app/order",{method:"POST",head
 .then(function(r){return r.json();})
 .then(function(d){
 if(!d.ok) throw new Error(d.error||"注文に失敗しました");
-document.getElementById("order-result").innerHTML="注文番号：<b>"+d.orderId+"</b><br>合計：<b>"+d.total.toLocaleString()+"円</b><br><a href=\""+d.payLink+"\" target=\"_blank\" rel=\"noopener\">PayPayで支払う</a><br>支払い後、運営がDiscordで連絡します。";
+document.getElementById("order-result").innerHTML="注文番号：<b>"+d.orderId+"</b><br>合計：<b>"+d.total.toLocaleString()+"円</b><br><a href=\""+d.payLink+"\" target=\"_blank\" rel=\"noopener\">PayPayで支払う</a><br>支払い後、下のリンクから運営とフレンドになって、DMで取引してください。";
 btn.textContent="注文完了";
 })
 .catch(function(e){ showToast(e.message); btn.disabled=false; btn.textContent="注文してPayPayで支払う"; });
