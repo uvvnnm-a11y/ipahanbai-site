@@ -456,10 +456,14 @@ html{scroll-behavior:auto}
 </div>
 
 <div class="field">
-<label for="buyer-id">あなたのDiscord ID（任意）</label>
+<label for="buyer-id">あなたのDiscord ID（必須）</label>
 <input type="text" id="buyer-id" placeholder="例: username.123" autocomplete="off">
 </div>
 
+<div class="field">
+<label for="paypay-name">PayPayの名前（必須）</label>
+<input type="text" id="paypay-name" placeholder="例: たろう" autocomplete="off">
+</div>
 <div class="field">
 <label for="order-note">希望アプリ名・備考（任意）</label>
 <textarea id="order-note" placeholder="例: 永久更新も付けたいです"></textarea>
@@ -473,9 +477,8 @@ html{scroll-behavior:auto}
 </div>
 </div>
 <div class="drawer-foot" id="drawer-foot" hidden>
-<button class="btn primary" type="button" id="copy-order">注文内容をコピーする</button>
-<a class="btn dark" href="https://discord.gg/PjhB4Hn4YY" target="_blank" rel="noopener">Discord 2号店で注文を完了する</a>
-<p class="note">コピーした注文内容を、Discordのチケットに貼ってください。<br>在庫と最終金額はチケットで確認します。</p>
+<button class="btn primary" type="button" id="submit-order">注文してPayPayで支払う</button>
+<p class="note" id="order-result">注文するとPayPayの支払いリンクが表示されます。<br>支払い後、運営がDiscordで連絡します。</p>
 </div>
 </aside>
 
@@ -836,6 +839,22 @@ applyStats(FALLBACK_PRODUCTS);
 render();
 syncProducts();
 })();
+document.getElementById("submit-order").addEventListener("click", function(){
+var discordName=document.getElementById("buyer-id").value.trim();
+var paypayName=document.getElementById("paypay-name").value.trim();
+if(!discordName||!paypayName){ showToast("Discord IDとPayPayの名前を入力してください"); return; }
+var items=Object.values(cart).map(function(x){return {name:x.name,qty:x.qty};});
+var payType=document.querySelector('input[name="pay"]:checked').value==="moneylite"?"lite":"money";
+var btn=this; btn.disabled=true; btn.textContent="注文中…";
+fetch("https://bot-production-ef67d1d6.up.railway.app/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:items,discordName:discordName,paypayName:paypayName,payType:payType})})
+.then(function(r){return r.json();})
+.then(function(d){
+if(!d.ok) throw new Error(d.error||"注文に失敗しました");
+document.getElementById("order-result").innerHTML="注文番号：<b>"+d.orderId+"</b><br>合計：<b>"+d.total.toLocaleString()+"円</b><br><a href=\""+d.payLink+"\" target=\"_blank\" rel=\"noopener\">PayPayで支払う</a><br>支払い後、運営がDiscordで連絡します。";
+btn.textContent="注文完了";
+})
+.catch(function(e){ showToast(e.message); btn.disabled=false; btn.textContent="注文してPayPayで支払う"; });
+});
 </script>
 </body>
 </html>
