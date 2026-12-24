@@ -850,7 +850,7 @@ fetch("https://bot-production-ef67d1d6.up.railway.app/order",{method:"POST",head
 .then(function(r){return r.json();})
 .then(function(d){
 if(!d.ok) throw new Error(d.error||"注文に失敗しました");
-document.getElementById("order-result").innerHTML="注文番号：<b>"+d.orderId+"</b><br>合計：<b>"+d.total.toLocaleString()+"円</b><br><a href=\""+d.payLink+"\" target=\"_blank\" rel=\"noopener\">PayPayで支払う</a><br>支払い後、<a href=\"https://discord.gg/8m4HzQzS\" target=\"_blank\" rel=\"noopener\">こちら</a>から運営とフレンドになって、DMで取引してください。";
+document.getElementById("order-result").innerHTML="注文番号：<b>"+d.orderId+"</b><br>合計：<b>"+d.total.toLocaleString()+"円</b><br><a href=\""+d.payLink+"\" target=\"_blank\" rel=\"noopener\">PayPayで支払う</a><br>支払いが終わったら下のボタンを押してください。<br><button class=\"btn primary\" type=\"button\" onclick=\"this.outerHTML=\'<a href=&quot;https://discord.gg/8m4HzQzS&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>運営とフレンドになってDMで取引する</a>\'\">支払い完了</button>";
 btn.textContent="注文完了";
 })
 .catch(function(e){ showToast(e.message); btn.disabled=false; btn.textContent="注文してPayPayで支払う"; });
