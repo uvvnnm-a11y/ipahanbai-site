@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="IPA販売所。1個100円〜・動作保証・iPhoneだけで完結。サイトで商品を選んで注文できます。" />
+<meta name="description" content="IPA販売所。1個100円〜・動作保証・iPhoneだけで完結。商品と価格を確認できます。ご購入はDiscordからお願いいたします。" />
 <link rel="icon" href="data:," />
 <title>IPA販売所｜1個100円〜・動作保証・iPhoneだけで完結</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -254,6 +254,24 @@ overflow:hidden; text-overflow:ellipsis}
 html{scroll-behavior:auto}
 .drawer,.overlay,.toast,summary .chev{transition:none}
 }
+
+/* polish */
+body{background:linear-gradient(180deg,var(--accent-soft) 0,var(--bg) 340px)}
+header{backdrop-filter:saturate(1.4) blur(10px); background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.hero{position:relative}
+.hero h1{letter-spacing:-.02em}
+.invite-note{margin-top:18px;color:var(--muted);font-size:14px;font-weight:700;max-width:34em}
+.summary{border-radius:28px;padding:32px}
+.product,.point,.step,details{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.product:hover,.point:hover,.step:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 28px rgba(37,99,235,.14)}
+.chip{transition:all .15s ease}
+.chip.active{box-shadow:0 6px 16px rgba(37,99,235,.25)}
+.add-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px}
+.add-btn.disabled{background:var(--card2);color:var(--muted)}
+.sec-head h2{letter-spacing:-.01em}
+.final{box-shadow:0 18px 44px rgba(15,23,42,.18)}
+footer{border-top:1px solid var(--line);margin-top:8px}
+@media (prefers-color-scheme: dark){body{background:linear-gradient(180deg,#0B1220 0,var(--bg) 340px)}}
 </style>
 <meta property="og:title" content="IPA販売所">
 <meta property="og:description" content="1個100円〜・動作保証・iPhoneだけで完結">
@@ -272,10 +290,7 @@ html{scroll-behavior:auto}
 <a href="#how">買い方</a>
 <a href="#faq">よくある質問</a>
 </nav>
-<button class="cart-btn" type="button" data-open-cart aria-label="カートを開く">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 12.2a1.8 1.8 0 0 0 1.8 1.5h8.9a1.8 1.8 0 0 0 1.8-1.4L21 8H6"/><circle cx="10" cy="21" r="1" fill="currentColor"/><circle cx="18" cy="21" r="1" fill="currentColor"/></svg>
-カート<span class="count" data-cart-count>0</span>
-</button>
+<a class="cart-btn" href="https://discord.gg/8m4HzQzS" target="_blank" rel="noopener">Discordで購入</a>
 </div>
 </header>
 
@@ -284,11 +299,12 @@ html{scroll-behavior:auto}
 <div class="hero">
 <div>
 <h1>IPA販売所</h1>
-<p class="lead"><b>1個100円〜</b>、<b>動作保証</b>つき、導入は<b>iPhoneだけで完結</b>。このサイトで商品を選んで、そのまま注文できます。はじめての方には導入ガイドとサポート付きです。</p>
+<p class="lead"><b>1個100円〜</b>、<b>動作保証</b>つき、導入は<b>iPhoneだけで完結</b>。商品と価格はこのサイトで確認できます。ご購入はDiscordからお願いいたします。はじめての方には導入ガイドとサポート付きです。</p>
 <div class="hero-actions">
 <a class="btn primary" href="#products">商品を見る</a>
+<a class="btn" href="https://discord.gg/8m4HzQzS" target="_blank" rel="noopener">Discordで購入</a>
 </div>
-<p>現在Discordサーバーへの新規参加ができないため、ご購入はこのサイトからお願いいたします。</p>
+<p class="invite-note">現在Discordサーバーへの招待リンクから新規参加ができないため、ご購入は下のリンクから運営とフレンドになり、DMでお願いいたします。</p>
 <div class="hero-stats" aria-label="実績">
 <div><div class="num">100件+</div><div class="cap">取引実績</div></div>
 <div><div class="num" id="stat-count">41個</div><div class="cap">取り扱い商品</div></div>
@@ -304,14 +320,14 @@ html{scroll-behavior:auto}
 <div class="summary-row"><span class="k">有料証明書</span><span class="v" id="sum-cert">1,500<small>円</small></span></div>
 <div class="summary-row"><span class="k">Discord bot作成・起動</span><span class="v">要相談</span></div>
 <div class="summary-row"><span class="k">IPA作成</span><span class="v">要相談</span></div>
-<a class="btn dark" href="#products">商品を選んで注文する</a>
+<a class="btn dark" href="https://discord.gg/8m4HzQzS" target="_blank" rel="noopener">Discordで購入する</a>
 </aside>
 </div>
 
 <section id="products">
 <div class="sec-head">
 <h2>商品一覧</h2>
-<p>自販機の商品・価格と同期しています。カートに入れて注文内容を作成できます。支払いと受け取りはDiscordのチケットで完了します。</p>
+<p>自販機の商品・価格と同期しています。気になる商品があったら、Discordで運営に商品名を送ってください。</p>
 </div>
 <div class="products-toolbar">
 <div class="filters" id="product-filters" role="group" aria-label="カテゴリで絞り込む"></div>
@@ -319,8 +335,8 @@ html{scroll-behavior:auto}
 </div>
 <p class="products-count" id="products-count"></p>
 <div class="products" id="products-grid"></div>
-<noscript><p class="products-note">商品一覧の表示にはJavaScriptが必要です。Discordサーバー内の自販機からも購入できます。</p></noscript>
-<p class="products-note"><span id="sync-status">自販機と同期しています…</span> サーバー内の自販機から直接購入することもできます。</p>
+<noscript><p class="products-note">商品一覧の表示にはJavaScriptが必要です。ご購入はDiscordで運営へご連絡ください。</p></noscript>
+<p class="products-note"><span id="sync-status">自販機と同期しています…</span> ご購入はDiscordで運営へ商品名を送ってください。</p>
 </section>
 
 <section id="points">
@@ -350,24 +366,24 @@ html{scroll-behavior:auto}
 <section id="how">
 <div class="sec-head">
 <h2>買い方</h2>
-<p>サイトで選んで、Discordで支払いと受け取りをする流れです。</p>
+<p>商品を確認して、Discordで購入する流れです。</p>
 </div>
 <div class="steps">
 <article class="step">
 <h3>商品を選ぶ</h3>
-<p>商品一覧から欲しいものをカートに入れてください。</p>
+<p>商品一覧から欲しいものを選んでください。</p>
 </article>
 <article class="step">
-<h3>注文内容を作成</h3>
-<p>カートで支払い方法と希望アプリを入力し、注文内容をコピーします。</p>
+<h3>運営とフレンドになる</h3>
+<p>下のリンクから運営とフレンドになってください。</p>
 </article>
 <article class="step">
-<h3>Discordで注文</h3>
-<p>2号店に入ってチケットを開き、コピーした注文内容を貼ってください。</p>
+<h3>DMで商品名を送る</h3>
+<p>DMで希望する商品名を送ってください。合計と支払い方法を案内します。</p>
 </article>
 <article class="step">
 <h3>支払い・受け取り</h3>
-<p>PayPayなどで支払い後、導入ガイド付きで受け取りまで案内します。</p>
+<p>支払い後、導入ガイド付きで受け取りまで案内します。</p>
 </article>
 </div>
 </section>
@@ -387,15 +403,15 @@ html{scroll-behavior:auto}
 </details>
 <details>
 <summary>支払い方法は？<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<div class="a">PayPayとマネーライトに対応しています。マネーライト払いは手数料として合計に20%が上乗せされます。カートで選ぶと合計に自動で反映されます。</div>
+<div class="a">PayPayとマネーライトに対応しています。マネーライト払いは手数料として合計に20%が上乗せされます。合計はDiscordで案内します。</div>
 </details>
 <details>
-<summary>サイトだけで購入は完了しますか？<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<div class="a">サイトでは商品選びと注文内容の作成までできます。支払いと受け取りはDiscordのチケットで行います。サーバー内の自販機から直接購入することもできます。</div>
+<summary>サイトで購入できますか？<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="a">サイトでは商品と価格の確認ができます。ご購入は、運営とフレンドになってDMで商品名を送ってください。</div>
 </details>
 <details>
 <summary>買ったアプリが動かなかったら？<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<div class="a">動作保証つきです。注文チケットで状況を教えてください。導入手順の見直しから一緒に対応します。</div>
+<div class="a">動作保証つきです。DiscordのDMで状況を教えてください。導入手順の見直しから一緒に対応します。</div>
 </details>
 <details>
 <summary>アプリが更新されたらどうなりますか？<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -406,12 +422,13 @@ html{scroll-behavior:auto}
 
 <div class="final">
 <h2>まずは商品を見てみてください</h2>
-<p>取り扱いアプリを見て、気になったらこのサイトからそのまま購入できます。</p>
+<p>取り扱いアプリを見て、気になったらDiscordで運営に商品名を送ってください。</p>
 <div class="hero-actions">
 <a class="btn primary" href="#products">商品を見る</a>
+<a class="btn ghost" href="https://discord.gg/8m4HzQzS" target="_blank" rel="noopener">運営とフレンドになる</a>
 <a class="btn ghost" href="https://discord.gg/aKJXPt9k4" target="_blank" rel="noopener">宣伝用サーバー</a>
 </div>
-<p>現在Discordサーバーへの新規参加ができないため、ご購入はこのサイトからお願いいたします。</p>
+<p>現在Discordサーバーへの招待リンクから新規参加ができないため、ご購入は下のリンクから運営とフレンドになり、DMでお願いいたします。</p>
 <div class="idline">
 <span>運営Discord ID</span>
 <code>tocci.231</code>
@@ -422,195 +439,18 @@ html{scroll-behavior:auto}
 <footer>IPA販売所 — 1個100円・動作保証・iPhoneだけで完結</footer>
 </main>
 
-<div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="カート" aria-hidden="true">
-<div class="drawer-head">
-<h2>カート</h2>
-<button class="close" type="button" id="drawer-close" aria-label="カートを閉じる">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-</button>
-</div>
-<div class="drawer-body">
-<div class="cart-empty" id="cart-empty">
-カートは空です。<br>商品一覧から欲しいものを追加してください。
-<br><a class="btn primary" href="#products" id="empty-to-products">商品を見る</a>
-</div>
-<div id="cart-content" hidden>
-<div id="cart-items"></div>
-
-<div class="field">
-<label>支払い方法</label>
-<div class="pay-options">
-<label class="pay-option">
-<input type="radio" name="pay" value="paypay" checked>
-<span class="box">PayPay<small>手数料なし</small></span>
-</label>
-<label class="pay-option">
-<input type="radio" name="pay" value="moneylite">
-<span class="box">マネーライト<small>合計 +20%</small></span>
-</label>
-</div>
-</div>
-
-<div class="field">
-<label for="buyer-id">あなたのDiscord ID（必須）</label>
-<input type="text" id="buyer-id" placeholder="例: username.123" autocomplete="off">
-</div>
-
-<div class="field">
-<label for="paypay-name">PayPayの名前（必須）</label>
-<input type="text" id="paypay-name" placeholder="例: たろう" autocomplete="off">
-</div>
-<div class="field">
-<label for="order-note">希望アプリ名・備考（任意）</label>
-<textarea id="order-note" placeholder="例: 永久更新も付けたいです"></textarea>
-</div>
-
-<div class="totals">
-<div class="row"><span>小計</span><span id="subtotal">0円</span></div>
-<div class="row" id="fee-row" hidden><span>マネーライト手数料（+20%）</span><span id="fee">0円</span></div>
-<div class="row grand"><span>合計目安</span><span id="grand-total">0円</span></div>
-</div>
-</div>
-</div>
-<div class="drawer-foot" id="drawer-foot" hidden>
-<button class="btn primary" type="button" id="submit-order">注文してPayPayで支払う</button>
-<p class="note" id="order-result">注文するとPayPayの支払いリンクが表示されます。<br>支払い後、下のリンクから運営とフレンドになって、DMで取引してください。</p>
-</div>
-</aside>
-
-<div class="mobile-bar">
-<a class="btn" href="#products">商品を見る</a>
-<button class="btn primary" type="button" data-open-cart>カート（<span data-cart-count>0</span>）</button>
-</div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
-var cart = {};
-var drawer = document.getElementById("drawer");
-var overlay = document.getElementById("overlay");
-var toast = document.getElementById("toast");
-var toastTimer = null;
-
-function yen(n){ return n.toLocaleString("ja-JP") + "円";}
-function showToast(msg){
-toast.textContent = msg;
-toast.classList.add("show");
-clearTimeout(toastTimer);
-toastTimer = setTimeout(function(){ toast.classList.remove("show");}, 2400);
-}
-function copyText(text){
-if (navigator.clipboard && navigator.clipboard.writeText) {
-return navigator.clipboard.writeText(text);
-}
-return new Promise(function(resolve, reject){
-var ta = document.createElement("textarea");
-ta.value = text;
-ta.style.position = "fixed";
-ta.style.opacity = "0";
-document.body.appendChild(ta);
-ta.select();
-try { document.execCommand("copy"); resolve();}
-catch(e){ reject(e);}
-document.body.removeChild(ta);
-});
-}
-
-function cartCount(){
-var n = 0;
-for (var id in cart) n += cart[id].qty;
-return n;
-}
-function subtotal(){
-var s = 0;
-for (var id in cart) s += cart[id].price * cart[id].qty;
-return s;
-}
-function payMethod(){
-var el = document.querySelector('input[name="pay"]:checked');
-return el? el.value: "paypay";
-}
-function totals(){
-var sub = subtotal();
-var fee = payMethod() === "moneylite"? Math.round(sub * 0.2): 0;
-return { sub: sub, fee: fee, grand: sub + fee};
-}
-
-function render(){
-var count = cartCount();
-document.querySelectorAll("[data-cart-count]").forEach(function(el){ el.textContent = count;});
-
-var empty = document.getElementById("cart-empty");
-var content = document.getElementById("cart-content");
-var foot = document.getElementById("drawer-foot");
-var itemsEl = document.getElementById("cart-items");
-
-if (count === 0) {
-empty.hidden = false;
-content.hidden = true;
-foot.hidden = true;
-itemsEl.innerHTML = "";
-return;
-}
-empty.hidden = true;
-content.hidden = false;
-foot.hidden = false;
-
-var html = "";
-for (var id in cart) {
-var item = cart[id];
-html += '<div class="cart-item">'
-+ '<div class="info">'
-+ '<div class="name">' + escapeHtml(item.name) + '</div>'
-+ '<div class="unit">' + (item.price > 0? yen(item.price): "金額は注文時に確認") + '</div>'
-+ '<div class="qty">'
-+ '<button type="button" data-dec="' + id + '" aria-label="数量を減らす">−</button>'
-+ '<span class="n">' + item.qty + '</span>'
-+ '<button type="button" data-inc="' + id + '" aria-label="数量を増やす">＋</button>'
-+ '</div>'
-+ '<br><button type="button" class="remove" data-remove="' + id + '">削除</button>'
-+ '</div>'
-+ '<div class="line-total">' + (item.price > 0? yen(item.price * item.qty): "—") + '</div>'
-+ '</div>';
-}
-itemsEl.innerHTML = html;
-
-var t = totals();
-document.getElementById("subtotal").textContent = yen(t.sub);
-document.getElementById("fee-row").hidden = t.fee === 0;
-document.getElementById("fee").textContent = yen(t.fee);
-document.getElementById("grand-total").textContent = yen(t.grand);
-}
-
-function openCart(){
-drawer.classList.add("open");
-overlay.classList.add("open");
-drawer.setAttribute("aria-hidden", "false");
-document.body.style.overflow = "hidden";
-}
-function closeCart(){
-drawer.classList.remove("open");
-overlay.classList.remove("open");
-drawer.setAttribute("aria-hidden", "true");
-document.body.style.overflow = "";
-}
-
-document.querySelectorAll("[data-open-cart]").forEach(function(btn){
-btn.addEventListener("click", openCart);
-});
-document.getElementById("drawer-close").addEventListener("click", closeCart);
-overlay.addEventListener("click", closeCart);
-document.getElementById("empty-to-products").addEventListener("click", closeCart);
-document.addEventListener("keydown", function(e){
-if (e.key === "Escape") closeCart();
-});
-
+var toast=document.getElementById("toast");var toastTimer=null;
+function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show");},2400);}
+function copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text);return Promise.reject(new Error("copy"));}
+document.querySelectorAll("[data-copy]").forEach(function(btn){btn.addEventListener("click",function(){copyText(btn.getAttribute("data-copy")).then(function(){showToast("Discord ID「tocci.231」をコピーしました");}).catch(function(){showToast("コピーできませんでした。IDは tocci.231 です");});});});
 /* 自販機との商品・価格同期。取得できないときは最終確認時点の一覧を表示する */
 var PRODUCTS_URL = "https://bot-production-ef67d1d6.up.railway.app/products.json";
 var PERMANENT_OPTION = {id:"permanent", name:"永久更新オプション", category:"オプション", price:0, stock:-1, permanentExcluded:false,
-desc:"アプリが更新されても買い直さずに済むプラン。対象商品と金額は注文時に確認します。"};
+desc:"アプリが更新されても買い直さずに済むプラン。対象商品と金額は購入時に確認します。"};
 var FALLBACK_CATEGORIES = ["sns・サブスク", "アプリ", "ゲーム", "エミュレータ", "サービス"];
 var FALLBACK_PRODUCTS = [{"id": "discord改造版", "name": "Discord改造版", "category": "sns・サブスク", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "instagram改造版", "name": "Instagram改造版", "category": "sns・サブスク", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "spotify改造版", "name": "Spotify改造版", "category": "sns・サブスク", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "telegram改造版", "name": "Telegram改造版", "category": "sns・サブスク", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "tiktok改造版", "name": "TikTok改造版", "category": "sns・サブスク", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "twitch改造版", "name": "Twitch改造版", "category": "sns・サブスク", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "twitter（x）改造版", "name": "Twitter（X）改造版", "category": "sns・サブスク", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "youtube-music改造版", "name": "YouTube Music改造版", "category": "sns・サブスク", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "youtube改造版", "name": "YouTube改造版", "category": "sns・サブスク", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "app-storeのipaを入手できる", "name": "App StoreのIPAを入手できる", "category": "アプリ", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "iphoneでdiscord-bot起動", "name": "iPhoneでDiscord bot起動", "category": "アプリ", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "iphoneを軽くする", "name": "iPhoneを軽くする", "category": "アプリ", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "jit・エミュレータの高速化", "name": "JIT・エミュレータの高速化", "category": "アプリ", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "サブスク見放題・画面共有可", "name": "サブスク見放題・画面共有可", "category": "アプリ", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "サブスク見放題アドオン", "name": "サブスク見放題アドオン", "category": "アプリ", "price": 100, "stock": -1, "permanentExcluded": true}, {"id": "署名・jit用vpn", "name": "署名・JIT用VPN", "category": "アプリ", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "apexモバイル", "name": "Apexモバイル", "category": "ゲーム", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "minecraft", "name": "Minecraft", "category": "ゲーム", "price": 500, "stock": -1, "permanentExcluded": false}, {"id": "roblox改造版", "name": "Roblox改造版", "category": "ゲーム", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "ポケモンgo改造版", "name": "ポケモンGO改造版", "category": "ゲーム", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "妖怪ウォッチ1", "name": "妖怪ウォッチ1", "category": "ゲーム", "price": 500, "stock": -1, "permanentExcluded": false}, {"id": "3ds-firmware", "name": "3DS firmware", "category": "エミュレータ", "price": 100, "stock": -1, "permanentExcluded": true}, {"id": "3ds-seed＆key", "name": "3DS seed＆key", "category": "エミュレータ", "price": 100, "stock": -1, "permanentExcluded": true}, {"id": "androidエミュレータ", "name": "Androidエミュレータ", "category": "エミュレータ", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "apk（アプリ）", "name": "APK（アプリ）", "category": "エミュレータ", "price": 100, "stock": -1, "permanentExcluded": true}, {"id": "psp-rom（ソフト）", "name": "PSP ROM（ソフト）", "category": "エミュレータ", "price": 100, "stock": -1, "permanentExcluded": true}, {"id": "pspエミュレータ", "name": "PSPエミュレータ", "category": "エミュレータ", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "psvita・3ds-rom（ソフト）", "name": "PSVita・3DS ROM（ソフト）", "category": "エミュレータ", "price": 100, "stock": -1, "permanentExcluded": true}, {"id": "psvita・3dsエミュレータ", "name": "PSVita・3DSエミュレータ", "category": "エミュレータ", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "switch-firmware", "name": "Switch firmware", "category": "エミュレータ", "price": 200, "stock": -1, "permanentExcluded": true}, {"id": "switch-rom（ソフト）", "name": "Switch ROM（ソフト）", "category": "エミュレータ", "price": 200, "stock": -1, "permanentExcluded": true}, {"id": "switchエミュレータ", "name": "Switchエミュレータ", "category": "エミュレータ", "price": 300, "stock": -1, "permanentExcluded": false}, {"id": "1年保証", "name": "1年保証", "category": "サービス", "price": 2000, "stock": -1, "permanentExcluded": true}, {"id": "アプリ複製（1種類）", "name": "アプリ複製（1種類）", "category": "サービス", "price": 100, "stock": -1, "permanentExcluded": false}, {"id": "完全サポート", "name": "完全サポート", "category": "サービス", "price": 100, "stock": -1, "permanentExcluded": true}, {"id": "仕入れ先（1つ）", "name": "仕入れ先（1つ）", "category": "サービス", "price": 100, "stock": -1, "permanentExcluded": true}, {"id": "脱獄プロンプト（各）", "name": "脱獄プロンプト（各）", "category": "サービス", "price": 100, "stock": -1, "permanentExcluded": true}, {"id": "導入サポート", "name": "導入サポート", "category": "サービス", "price": 200, "stock": -1, "permanentExcluded": true}, {"id": "有料証明書", "name": "有料証明書", "category": "サービス", "price": 1500, "stock": -1, "permanentExcluded": true}, {"id": "discordbot-consult", "name": "Discord bot作成・起動", "category": "サービス", "price": 0, "stock": -1, "permanentExcluded": true, "desc": "価格・機能ともに要相談です。"}, {"id": "ipa-consult", "name": "IPA作成", "category": "サービス", "price": 0, "stock": -1, "permanentExcluded": true, "desc": "価格・機能ともに要相談です。"}];
 var productState = {
@@ -659,15 +499,13 @@ var meta = p.desc? escapeHtml(p.desc): "永久更新：" + (p.permanentExcluded?
 if (out) meta += ' ・ <span class="stock">在庫切れ</span>';
 else if (p.stock > 0) meta += ' ・ <span class="stock">残り' + p.stock + "個</span>";
 var priceHtml = p.price > 0? num(p.price) + "<small>円</small>": "要相談";
-var cartName = p.price > 0? p.name: p.name + "（金額は注文時に確認）";
 return '<article class="product">'
 + '<span class="cat">' + escapeHtml(p.category) + "</span>"
 + "<h3>" + escapeHtml(p.name) + "</h3>"
 + '<p class="meta">' + meta + "</p>"
 + '<div class="foot"><div class="price">' + priceHtml + "</div>"
-+ '<button class="add-btn" type="button" data-add data-id="' + escapeHtml(p.id)
-+ '" data-name="' + escapeHtml(cartName) + '" data-price="' + p.price + '"'
-+ (out? " disabled": "") + ">" + (out? "在庫切れ": "カートに入れる") + "</button>"
++ (out? '<span class="add-btn disabled" aria-disabled="true">在庫切れ</span>'
+: '<a class="add-btn" href="https://discord.gg/8m4HzQzS" target="_blank" rel="noopener">Discordで購入</a>')
 + "</div></article>";
 }
 function renderProducts(){
@@ -710,7 +548,7 @@ return p && typeof p.id === "string" && typeof p.name === "string"
 }
 function syncProducts(){
 if (!window.fetch) {
-setSyncStatus("※ 価格は最終確認時点の表示です。最終金額は注文時にチケットで確認します。");
+setSyncStatus("※ 価格は最終確認時点の表示です。最終金額は購入時にDiscordで確認します。");
 return;
 }
 var controller = window.AbortController? new AbortController(): null;
@@ -737,10 +575,10 @@ if (!isNaN(d.getTime())) {
 when = "（" + d.toLocaleTimeString("ja-JP", {hour:"2-digit", minute:"2-digit"}) + "更新）";
 }
 }
-setSyncStatus("自販機と同期済み" + when + "。最終金額は注文時にチケットで確認します。");
+setSyncStatus("自販機と同期済み" + when + "。最終金額は購入時にDiscordで確認します。");
 })
 .catch(function(){
-setSyncStatus("※ 自販機に接続できないため、価格は最終確認時点の表示です。最終金額は注文時にチケットで確認します。");
+setSyncStatus("※ 自販機に接続できないため、価格は最終確認時点の表示です。最終金額は購入時にDiscordで確認します。");
 })
 .then(function(){ if (timer) clearTimeout(timer);});
 }
@@ -756,102 +594,8 @@ document.getElementById("product-search").addEventListener("input", function(e){
 productState.query = e.target.value;
 renderProducts();
 });
-document.getElementById("products-grid").addEventListener("click", function(e){
-var btn = e.target.closest? e.target.closest("[data-add]"): null;
-if (!btn || btn.disabled) return;
-var id = btn.getAttribute("data-id");
-if (!cart[id]) {
-cart[id] = {
-name: btn.getAttribute("data-name"),
-price: parseInt(btn.getAttribute("data-price"), 10) || 0,
-qty: 0
-};
-}
-cart[id].qty += 1;
-render();
-var original = btn.textContent;
-btn.textContent = "追加しました";
-btn.classList.add("added");
-setTimeout(function(){
-btn.textContent = original;
-btn.classList.remove("added");
-}, 1200);
-showToast(cart[id].name + "をカートに追加しました");
-});
-
-document.getElementById("cart-items").addEventListener("click", function(e){
-var inc = e.target.getAttribute("data-inc");
-var dec = e.target.getAttribute("data-dec");
-var rem = e.target.getAttribute("data-remove");
-if (inc && cart[inc]) cart[inc].qty += 1;
-if (dec && cart[dec]) {
-cart[dec].qty -= 1;
-if (cart[dec].qty <= 0) delete cart[dec];
-}
-if (rem) delete cart[rem];
-if (inc || dec || rem) render();
-});
-
-document.querySelectorAll('input[name="pay"]').forEach(function(radio){
-radio.addEventListener("change", render);
-});
-
-document.getElementById("copy-order").addEventListener("click", function(){
-if (cartCount() === 0) return;
-var t = totals();
-var lines = [""];
-for (var id in cart) {
-var item = cart[id];
-lines.push("・" + item.name + " ×" + item.qty
-+ (item.price > 0? " … " + yen(item.price * item.qty): " … 金額は確認をお願いします"));
-}
-lines.push("小計: " + yen(t.sub));
-if (t.fee > 0) lines.push("マネーライト手数料（+20%）: " + yen(t.fee));
-lines.push("合計目安: " + yen(t.grand));
-lines.push("支払い方法: " + (payMethod() === "moneylite"? "マネーライト": "PayPay"));
-var buyerId = document.getElementById("buyer-id").value.trim();
-if (buyerId) lines.push("Discord ID: " + buyerId);
-var note = document.getElementById("order-note").value.trim();
-if (note) lines.push("希望アプリ・備考: " + note);
-copyText(lines.join("\n")).then(function(){
-showToast("注文内容をコピーしました。Discordのチケットに貼ってください");
-}).catch(function(){
-showToast("コピーできませんでした。カート画面の内容をチケットに書いてください");
-});
-});
-
-document.querySelectorAll("[data-copy]").forEach(function(btn){
-btn.addEventListener("click", function(){
-copyText(btn.getAttribute("data-copy")).then(function(){
-showToast("Discord ID「tocci.231」をコピーしました");
-}).catch(function(){
-showToast("コピーできませんでした。IDは tocci.231 です");
-});
-});
-});
-
-renderFilters();
-renderProducts();
-applyStats(FALLBACK_PRODUCTS);
-render();
 syncProducts();
 })();
-document.getElementById("submit-order").addEventListener("click", function(){
-var discordName=document.getElementById("buyer-id").value.trim();
-var paypayName=document.getElementById("paypay-name").value.trim();
-if(!discordName||!paypayName){ showToast("Discord IDとPayPayの名前を入力してください"); return; }
-var items=Object.values(cart).map(function(x){return {name:x.name,qty:x.qty};});
-var payType=document.querySelector('input[name="pay"]:checked').value==="moneylite"?"lite":"money";
-var btn=this; btn.disabled=true; btn.textContent="注文中…";
-fetch("https://bot-production-ef67d1d6.up.railway.app/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:items,discordName:discordName,paypayName:paypayName,payType:payType})})
-.then(function(r){return r.json();})
-.then(function(d){
-if(!d.ok) throw new Error(d.error||"注文に失敗しました");
-document.getElementById("order-result").innerHTML="注文番号：<b>"+d.orderId+"</b><br>合計：<b>"+d.total.toLocaleString()+"円</b><br><a href=\""+d.payLink+"\" target=\"_blank\" rel=\"noopener\">PayPayで支払う</a><br>支払いが終わったら下のボタンを押してください。<br><button class=\"btn primary\" type=\"button\" onclick=\"this.outerHTML=\'<a href=&quot;https://discord.gg/8m4HzQzS&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>運営とフレンドになってDMで取引する</a>\'\">支払い完了</button>";
-btn.textContent="注文完了";
-})
-.catch(function(e){ showToast(e.message); btn.disabled=false; btn.textContent="注文してPayPayで支払う"; });
-});
 </script>
 </body>
 </html>
