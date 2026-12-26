@@ -272,6 +272,21 @@ header{backdrop-filter:saturate(1.4) blur(10px); background:color-mix(in srgb,va
 .final{box-shadow:0 18px 44px rgba(15,23,42,.18)}
 footer{border-top:1px solid var(--line);margin-top:8px}
 @media (prefers-color-scheme: dark){body{background:linear-gradient(180deg,#0B1220 0,var(--bg) 340px)}}
+
+/* editorial */
+.sec-label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);margin:0 0 10px}
+section{border-top:1px solid var(--ink);margin-top:24px;padding-top:44px}
+.hero{padding-top:72px}
+.summary,.product,.point,.step,details{border-radius:6px;box-shadow:none;border-width:1px}
+.summary{background:var(--card)}
+.btn,.chip,.add-btn,.cart-btn{border-radius:6px}
+.brand .mark{border-radius:4px}
+.product .cat{border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em}
+.price{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.final{border-radius:6px;box-shadow:none;text-align:left}
+.final .hero-actions{justify-content:flex-start}
+.final p{margin-left:0}
+footer{text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.06em}
 </style>
 <meta property="og:title" content="IPA販売所">
 <meta property="og:description" content="1個100円〜・動作保証・iPhoneだけで完結">
@@ -298,6 +313,7 @@ footer{border-top:1px solid var(--line);margin-top:8px}
 
 <div class="hero">
 <div>
+<p class="sec-label">IPA Store — Index</p>
 <h1>IPA販売所</h1>
 <p class="lead"><b>1個100円〜</b>、<b>動作保証</b>つき、導入は<b>iPhoneだけで完結</b>。商品と価格はこのサイトで確認できます。ご購入はDiscordからお願いいたします。はじめての方には導入ガイドとサポート付きです。</p>
 <div class="hero-actions">
@@ -325,7 +341,7 @@ footer{border-top:1px solid var(--line);margin-top:8px}
 </div>
 
 <section id="products">
-<div class="sec-head">
+<div class="sec-head"><p class="sec-label">01 — Products</p>
 <h2>商品一覧</h2>
 <p>自販機の商品・価格と同期しています。気になる商品があったら、Discordで運営に商品名を送ってください。</p>
 </div>
@@ -340,7 +356,7 @@ footer{border-top:1px solid var(--line);margin-top:8px}
 </section>
 
 <section id="points">
-<div class="sec-head">
+<div class="sec-head"><p class="sec-label">02 — Points</p>
 <h2>選ばれる理由</h2>
 <p>安いだけではなく、入れて使えるところまで案内します。</p>
 </div>
@@ -364,7 +380,7 @@ footer{border-top:1px solid var(--line);margin-top:8px}
 </section>
 
 <section id="how">
-<div class="sec-head">
+<div class="sec-head"><p class="sec-label">03 — How to buy</p>
 <h2>買い方</h2>
 <p>商品を確認して、Discordで購入する流れです。</p>
 </div>
@@ -389,7 +405,7 @@ footer{border-top:1px solid var(--line);margin-top:8px}
 </section>
 
 <section id="faq">
-<div class="sec-head">
+<div class="sec-head"><p class="sec-label">04 — FAQ</p>
 <h2>よくある質問</h2>
 </div>
 <div class="faq">
