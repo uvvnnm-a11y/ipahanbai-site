@@ -305,7 +305,7 @@ footer{text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;f
 <a href="#how">買い方</a>
 <a href="#faq">よくある質問</a>
 </nav>
-<a class="cart-btn" href="https://discord.gg/8m4HzQzS" target="_blank" rel="noopener">Discordで購入</a>
+<button class="cart-btn" type="button" data-open-cart aria-label="カートを開く">カート<span class="count" data-cart-count>0</span></button>
 </div>
 </header>
 
@@ -343,7 +343,7 @@ footer{text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;f
 <section id="products">
 <div class="sec-head"><p class="sec-label">01 — Products</p>
 <h2>商品一覧</h2>
-<p>自販機の商品・価格と同期しています。気になる商品があったら、Discordで運営に商品名を送ってください。</p>
+<p>自販機の商品・価格と同期しています。欲しい商品をカートに入れて、注文内容をコピーして運営にDMで送ってください。</p>
 </div>
 <div class="products-toolbar">
 <div class="filters" id="product-filters" role="group" aria-label="カテゴリで絞り込む"></div>
@@ -352,7 +352,7 @@ footer{text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;f
 <p class="products-count" id="products-count"></p>
 <div class="products" id="products-grid"></div>
 <noscript><p class="products-note">商品一覧の表示にはJavaScriptが必要です。ご購入はDiscordで運営へご連絡ください。</p></noscript>
-<p class="products-note"><span id="sync-status">自販機と同期しています…</span> ご購入はDiscordで運営へ商品名を送ってください。</p>
+<p class="products-note"><span id="sync-status">自販機と同期しています…</span> カートに入れたら、注文内容をコピーして運営にDMで送ってください。</p>
 </section>
 
 <section id="points">
@@ -382,20 +382,20 @@ footer{text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;f
 <section id="how">
 <div class="sec-head"><p class="sec-label">03 — How to buy</p>
 <h2>買い方</h2>
-<p>商品を確認して、Discordで購入する流れです。</p>
+<p>カートで集めて、コピーしてDMで送る流れです。</p>
 </div>
 <div class="steps">
 <article class="step">
-<h3>商品を選ぶ</h3>
-<p>商品一覧から欲しいものを選んでください。</p>
+<h3>カートに入れる</h3>
+<p>商品一覧から欲しいものをカートに追加してください。</p>
 </article>
 <article class="step">
-<h3>運営とフレンドになる</h3>
-<p>下のリンクから運営とフレンドになってください。</p>
+<h3>注文内容をコピー</h3>
+<p>カートを開いて「注文内容をコピー」を押してください。</p>
 </article>
 <article class="step">
-<h3>DMで商品名を送る</h3>
-<p>DMで希望する商品名を送ってください。合計と支払い方法を案内します。</p>
+<h3>運営にDMで送る</h3>
+<p>運営とフレンドになり、コピーした注文内容をDMに貼って送ってください。</p>
 </article>
 <article class="step">
 <h3>支払い・受け取り</h3>
@@ -419,11 +419,11 @@ footer{text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;f
 </details>
 <details>
 <summary>支払い方法は？<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<div class="a">PayPayとマネーライトに対応しています。マネーライト払いは手数料として合計に20%が上乗せされます。合計はDiscordで案内します。</div>
+<div class="a">PayPayとマネーライトに対応しています。マネーライト払いは手数料として合計に20%が上乗せされます。支払いはDMで案内します。サイト内では決済しません。</div>
 </details>
 <details>
 <summary>サイトで購入できますか？<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<div class="a">サイトでは商品と価格の確認ができます。ご購入は、運営とフレンドになってDMで商品名を送ってください。</div>
+<div class="a">サイトでは商品をカートに入れて、注文内容をコピーできます。コピーした文を、運営とのDMに貼って送ってください。サイト内では決済しません。</div>
 </details>
 <details>
 <summary>買ったアプリが動かなかったら？<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -438,7 +438,7 @@ footer{text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;f
 
 <div class="final">
 <h2>まずは商品を見てみてください</h2>
-<p>取り扱いアプリを見て、気になったらDiscordで運営に商品名を送ってください。</p>
+<p>取り扱いアプリを見て、気になったらカートに入れて、注文内容をコピーして運営にDMで送ってください。</p>
 <div class="hero-actions">
 <a class="btn primary" href="#products">商品を見る</a>
 <a class="btn ghost" href="https://discord.gg/8m4HzQzS" target="_blank" rel="noopener">運営とフレンドになる</a>
@@ -454,6 +454,30 @@ footer{text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;f
 
 <footer>IPA販売所 — 1個100円・動作保証・iPhoneだけで完結</footer>
 </main>
+
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="カート" aria-hidden="true">
+<div class="drawer-head"><h2>カート</h2>
+<button class="close" type="button" id="drawer-close" aria-label="カートを閉じる">✕</button></div>
+<div class="drawer-body">
+<div class="cart-empty" id="cart-empty"><p>カートは空です。</p>
+<button class="btn primary" type="button" id="empty-to-products">商品を見る</button></div>
+<div id="cart-content" hidden>
+<div id="cart-items"></div>
+<div class="totals"><div class="row grand"><span>合計</span><span id="cart-total">0円</span></div></div>
+</div>
+</div>
+<div class="drawer-foot" id="drawer-foot" hidden>
+<button class="btn primary" type="button" id="copy-order">注文内容をコピー</button>
+<a class="btn dark" href="https://discord.gg/8m4HzQzS" target="_blank" rel="noopener">運営にDMで送る</a>
+<p class="note">コピーした注文内容を、運営とのDMに貼って送ってください。<br>サイト内では決済しません。支払いはDMで案内します。</p>
+</div>
+</aside>
+<div class="mobile-bar">
+<a class="btn" href="#products">商品を見る</a>
+<button class="btn primary" type="button" data-open-cart>カート（<span data-cart-count>0</span>）</button>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -521,7 +545,7 @@ return '<article class="product">'
 + '<p class="meta">' + meta + "</p>"
 + '<div class="foot"><div class="price">' + priceHtml + "</div>"
 + (out? '<span class="add-btn disabled" aria-disabled="true">在庫切れ</span>'
-: '<a class="add-btn" href="https://discord.gg/8m4HzQzS" target="_blank" rel="noopener">Discordで購入</a>')
+: '<button type="button" class="add-btn" data-add="' + escapeHtml(p.id) + '">カートに追加</button>')
 + "</div></article>";
 }
 function renderProducts(){
@@ -610,6 +634,64 @@ document.getElementById("product-search").addEventListener("input", function(e){
 productState.query = e.target.value;
 renderProducts();
 });
+
+var cart = {};
+function cartCount(){var n=0;for(var id in cart)n+=cart[id].qty;return n;}
+function cartTotal(){var s=0;for(var id in cart)s+=cart[id].price*cart[id].qty;return s;}
+function renderCart(){
+var count=cartCount();
+document.querySelectorAll("[data-cart-count]").forEach(function(el){el.textContent=count;});
+var empty=document.getElementById("cart-empty"),content=document.getElementById("cart-content"),foot=document.getElementById("drawer-foot");
+empty.hidden=count>0;content.hidden=count===0;foot.hidden=count===0;
+var html="";
+for(var id in cart){var item=cart[id];
+html+='<div class="cart-item"><div class="info"><div class="name">'+escapeHtml(item.name)+'</div>'
++'<div class="unit">'+(item.price>0?num(item.price)+"円":"要相談")+'</div>'
++'<span class="qty"><button type="button" data-dec="'+escapeHtml(id)+'" aria-label="減らす">−</button>'
++'<span class="n">'+item.qty+'</span>'
++'<button type="button" data-inc="'+escapeHtml(id)+'" aria-label="増やす">＋</button></span> '
++'<button type="button" class="remove" data-remove="'+escapeHtml(id)+'">削除</button></div>'
++'<div class="line-total">'+(item.price>0?num(item.price*item.qty)+"円":"要相談")+'</div></div>';}
+document.getElementById("cart-items").innerHTML=html;
+document.getElementById("cart-total").textContent=num(cartTotal())+"円";
+}
+function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").classList.add("open");document.getElementById("drawer").setAttribute("aria-hidden","false");}
+function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").classList.remove("open");document.getElementById("drawer").setAttribute("aria-hidden","true");}
+document.querySelectorAll("[data-open-cart]").forEach(function(btn){btn.addEventListener("click",openCart);});
+document.getElementById("drawer-close").addEventListener("click",closeCart);
+document.getElementById("overlay").addEventListener("click",closeCart);
+document.getElementById("empty-to-products").addEventListener("click",function(){closeCart();document.getElementById("products").scrollIntoView({behavior:"smooth"});});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeCart();});
+document.getElementById("products-grid").addEventListener("click",function(e){
+var btn=e.target.closest?e.target.closest("[data-add]"):null;if(!btn)return;
+var id=btn.getAttribute("data-add");
+var p=productState.products.filter(function(x){return x.id===id;})[0];if(!p)return;
+if(!cart[id])cart[id]={name:p.name,price:p.price,qty:0};
+cart[id].qty+=1;renderCart();
+btn.textContent="追加しました";btn.classList.add("added");
+setTimeout(function(){btn.textContent="カートに追加";btn.classList.remove("added");},1200);
+showToast(p.name+"をカートに追加しました");
+});
+document.getElementById("cart-items").addEventListener("click",function(e){
+var inc=e.target.getAttribute("data-inc"),dec=e.target.getAttribute("data-dec"),rem=e.target.getAttribute("data-remove");
+if(inc&&cart[inc])cart[inc].qty+=1;
+if(dec&&cart[dec]){cart[dec].qty-=1;if(cart[dec].qty<=0)delete cart[dec];}
+if(rem)delete cart[rem];
+if(inc||dec||rem)renderCart();
+});
+function orderText(){
+var lines=["注文内容"];
+for(var id in cart){var item=cart[id];
+lines.push("・"+item.name+" ×"+item.qty+"（"+(item.price>0?num(item.price)+"円":"要相談")+"）＝"+(item.price>0?num(item.price*item.qty)+"円":"要相談"));}
+lines.push("合計："+num(cartTotal())+"円");
+return lines.join("\n");
+}
+document.getElementById("copy-order").addEventListener("click",function(){
+if(cartCount()===0)return;
+copyText(orderText()).then(function(){showToast("注文内容をコピーしました。DMに貼って送ってください");})
+.catch(function(){showToast("コピーできませんでした");});
+});
+renderCart();
 syncProducts();
 })();
 </script>
