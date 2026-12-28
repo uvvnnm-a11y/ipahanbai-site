@@ -623,6 +623,16 @@ transition:background-color .15s ease,transform .16s var(--ease-out)}
 .friend-btn{font-size:13px;padding:9px 13px}
 }
 @media (prefers-reduced-motion:reduce){.friend-btn:active{transform:none}}
+
+/* subscription cards: equal-height rows, price/button aligned at the bottom
+   (option counts differ per product, so top-aligned cards left big gaps) */
+#subscription-grid{align-items:stretch}
+#subscription-grid .product{height:100%}
+#subscription-grid .foot{margin-top:auto}
+@media(min-width:641px){
+/* reserve two title lines so the option lists start on the same line in a row */
+#subscription-grid h3{min-height:2.6em}
+}
 </style>
 <meta property="og:title" content="dev総合ショップ">
 <meta property="og:description" content="IPA・サブスク課金・Discord垢をタブで選んで確認できます">
