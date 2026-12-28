@@ -797,8 +797,8 @@ section{margin-top:28px;padding-top:40px}
 </div>
 <p class="catalog-notice"><strong>こちらは課金・サブスク代行です。</strong>IPA（アプリ本体）ではありません。プランを選んで注文内容をコピーし、運営にDMで送ってください。</p>
 <div class="filters cat-filters" id="sub-cat-filters" role="group" aria-label="サブスク・課金の分類">
-<button type="button" class="chip active" data-sub-cat="all" aria-pressed="true">すべて<span class="chip-count" data-sub-count="all">9件</span></button>
-<button type="button" class="chip" data-sub-cat="sns・サブスク" aria-pressed="false">sns・サブスク<span class="chip-count" data-sub-count="sns・サブスク">6件</span></button>
+<button type="button" class="chip active" data-sub-cat="all" aria-pressed="true">すべて<span class="chip-count" data-sub-count="all">7件</span></button>
+<button type="button" class="chip" data-sub-cat="sns・サブスク" aria-pressed="false">sns・サブスク<span class="chip-count" data-sub-count="sns・サブスク">4件</span></button>
 <button type="button" class="chip" data-sub-cat="ゲーム" aria-pressed="false">ゲーム<span class="chip-count" data-sub-count="ゲーム">3件</span></button>
 </div>
 <p class="products-count" id="sub-products-count" aria-live="polite"></p>
@@ -894,7 +894,7 @@ section{margin-top:28px;padding-top:40px}
 <div class="summary-row"><span class="k">アプリ・SNSのIPA</span><span class="v" id="sum-app">300<small>円〜</small></span></div>
 <div class="summary-row"><span class="k">ゲーム</span><span class="v" id="sum-game">300<small>〜500円</small></span></div>
 <div class="summary-row"><span class="k">有料証明書</span><span class="v" id="sum-cert">1,500<small>円〜</small></span></div>
-<div class="summary-row"><span class="k">サブスク・課金</span><span class="v">1,200<small>円〜</small></span></div>
+<div class="summary-row"><span class="k">サブスク・課金</span><span class="v">1,600<small>円〜</small></span></div>
 <div class="summary-row"><span class="k">Discord垢</span><span class="v">1,600<small>円〜</small></span></div>
 <div class="summary-row"><span class="k">Discord bot作成・起動</span><span class="v">要相談</span></div>
 <div class="summary-row"><span class="k">IPA作成</span><span class="v">要相談</span></div>
@@ -1607,21 +1607,19 @@ showToast(cartName+"をカートに追加しました");
 var SUBSCRIPTIONS=[
 {name:"Spotify Premium",group:"sns・サブスク",cat:"音楽サブスク",baseLabel:"3ヶ月",basePrice:1600,
 upgrades:[{label:"6ヶ月",diff:2500},{label:"12ヶ月",diff:3600}]},
-{name:"ChatGPT Go",group:"sns・サブスク",cat:"AIサブスク",baseLabel:"1ヶ月",basePrice:1800,upgrades:[]},
-{name:"ChatGPT Pro",group:"sns・サブスク",cat:"AIサブスク",baseLabel:"1ヶ月",basePrice:20100,upgrades:[]},
 {name:"Prime Video",group:"sns・サブスク",cat:"動画サブスク",baseLabel:"12ヶ月",basePrice:2300,upgrades:[]},
 {name:"Nintendo Switch Online 個人",group:"sns・サブスク",cat:"ゲームサブスク",baseLabel:"12ヶ月",basePrice:2200,
 upgrades:[{label:"追加パック",diff:900,cartLabel:"12ヶ月（追加パック付き）"}]},
 {name:"Nintendo Switch Online ファミリー",group:"sns・サブスク",cat:"ゲームサブスク",baseLabel:"12ヶ月",basePrice:2200,
 upgrades:[{label:"追加パック",diff:1300,cartLabel:"12ヶ月（追加パック付き）"}]},
-{name:"Fortnite Crew",group:"ゲーム",cat:"ゲームサブスク",baseLabel:"1ヶ月",basePrice:1200,
-upgrades:[{label:"3ヶ月",diff:1000},{label:"6ヶ月",diff:1300}]},
-{name:"フォートナイト V-Bucks",group:"ゲーム",cat:"ゲーム課金",baseLabel:"4,500個",basePrice:4100,
-upgrades:[{label:"9,000個",diff:2900},{label:"12,500個",diff:4400},{label:"25,000個",diff:11800},
-{label:"50,000個",diff:25500},{label:"62,500個",diff:31700},{label:"125,000個",diff:66000}]},
-{name:"ポケモンGO ポケコイン",group:"ゲーム",cat:"ゲーム課金",baseLabel:"1,200個",basePrice:1300,
-upgrades:[{label:"2,500個",diff:400},{label:"5,600個",diff:1300},{label:"15,500個",diff:4100},
-{label:"31,000個",diff:8700},{label:"46,500個",diff:13700},{label:"62,000個",diff:18500}]}
+{name:"Fortnite Crew",group:"ゲーム",cat:"ゲームサブスク",baseLabel:"3ヶ月",basePrice:2200,
+upgrades:[{label:"6ヶ月",diff:300}]},
+{name:"フォートナイト V-Bucks",group:"ゲーム",cat:"ゲーム課金",baseLabel:"9,000個",basePrice:7000,
+upgrades:[{label:"12,500個",diff:1500},{label:"25,000個",diff:8900},
+{label:"50,000個",diff:22600},{label:"62,500個",diff:28800},{label:"125,000個",diff:63100}]},
+{name:"ポケモンGO ポケコイン",group:"ゲーム",cat:"ゲーム課金",baseLabel:"2,500個",basePrice:1700,
+upgrades:[{label:"5,600個",diff:900},{label:"15,500個",diff:3700},
+{label:"31,000個",diff:8300},{label:"46,500個",diff:13300},{label:"62,000個",diff:18100}]}
 ];
 function subChoices(service){
 var choices=[{label:service.baseLabel,cartLabel:service.baseLabel,total:service.basePrice,diff:0}];
