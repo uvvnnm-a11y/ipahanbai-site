@@ -775,12 +775,12 @@ section{margin-top:28px;padding-top:40px}
 </div>
 <p class="catalog-notice"><strong>IPAを入れたことがない方は、導入サポートを必ずご購入ください。</strong></p>
 <div class="filters cat-filters" id="ipa-cat-filters" role="group" aria-label="IPAの分類">
-<button type="button" class="chip active" data-ipa-cat="all" aria-pressed="true">すべて<span class="chip-count" data-ipa-count="all">32件</span></button>
+<button type="button" class="chip active" data-ipa-cat="all" aria-pressed="true">すべて<span class="chip-count" data-ipa-count="all">33件</span></button>
 <button type="button" class="chip" data-ipa-cat="sns・サブスク" aria-pressed="false">sns・サブスク<span class="chip-count" data-ipa-count="sns・サブスク">10件</span></button>
 <button type="button" class="chip" data-ipa-cat="アプリ" aria-pressed="false">アプリ<span class="chip-count" data-ipa-count="アプリ">6件</span></button>
 <button type="button" class="chip" data-ipa-cat="ゲーム" aria-pressed="false">ゲーム<span class="chip-count" data-ipa-count="ゲーム">6件</span></button>
 <button type="button" class="chip" data-ipa-cat="エミュレータ" aria-pressed="false">エミュレータ<span class="chip-count" data-ipa-count="エミュレータ">5件</span></button>
-<button type="button" class="chip" data-ipa-cat="サービス" aria-pressed="false">サービス<span class="chip-count" data-ipa-count="サービス">5件</span></button>
+<button type="button" class="chip" data-ipa-cat="サービス" aria-pressed="false">サービス<span class="chip-count" data-ipa-count="サービス">6件</span></button>
 </div>
 <div class="products-toolbar">
 <input class="product-search vend-search" type="search" id="product-search" placeholder="商品名で検索" aria-label="商品名で検索">
@@ -1152,7 +1152,7 @@ if (p.name === "Discord bot作成・起動" || /BOT貸出|ソスコ/.test(p.name
 return CATEGORY_ORDER.indexOf(p.category) !== -1;
 }
 function isPermanentExcluded(p){
-return !!p.permanentExcluded || /仕入れ先|脱獄プロンプト|有料証明書/.test(p.name);
+return !!p.permanentExcluded || /仕入れ先|脱獄プロンプト|有料証明書|3アプリ制限突破/.test(p.name);
 }
 /* 自販機と同じく、オプション専用商品は一覧に出さず、商品を選んだ時に付ける */
 function isOptionOnly(p){
