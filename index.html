@@ -893,7 +893,7 @@ section{margin-top:28px;padding-top:40px}
 <div class="panel-head"><h3>SNS拡散・フォロ爆</h3>
 <p>Instagram・TikTok・X・YouTubeのフォロワー、いいね、再生回数などを増やすサービスです。分類ボタンで絞り込めます。カートは1,000件単位です。</p>
 </div>
-<p class="catalog-notice"><strong>ご注文時は、カートで希望数量と対象URLを入力してください。</strong>表示価格は1,000件あたりで、カートの合計は1,000件単位の仮金額です。希望数量に応じた目安金額をカートと注文文に表示します。最終金額はDMで確認いたします。フォロワー等の購入は各SNSの規約に触れる場合があり、アカウントの凍結・制限のリスクは自己責任となります。対象URLの入力間違いや、購入後のID変更・削除による不達は補償対象外です。減少保証ありの商品は、保証期間内に減った分を補充申請できます。マネーライトは＋20%です。</p>
+<p class="catalog-notice"><strong>ご注文時は、カートで希望数量と対象URLを入力してください。</strong>表示価格は1,000件あたりで、カートの合計は1,000件単位の仮金額です。希望数量に応じた目安金額をカートと注文文に、目安合計を注文文に表示します。最終金額はDMで確認いたします。フォロワー等の購入は各SNSの規約に触れる場合があり、アカウントの凍結・制限のリスクは自己責任となります。対象URLの入力間違いや、購入後のID変更・削除による不達は補償対象外です。減少保証ありの商品は、保証期間内に減った分を補充申請できます。マネーライトは＋20%です。</p>
 <div class="filters cat-filters" id="smm-cat-filters" role="group" aria-label="SNS拡散・フォロ爆の分類">
 <button type="button" class="chip active" data-smm-cat="all" aria-pressed="true">すべて<span class="chip-count" data-smm-count="all">18件</span></button>
 <button type="button" class="chip" data-smm-cat="Instagram" aria-pressed="false">Instagram<span class="chip-count" data-smm-count="Instagram">4件</span></button>
@@ -1084,7 +1084,7 @@ section{margin-top:28px;padding-top:40px}
 </details>
 <details>
 <summary>SNS拡散・フォロ爆はどう注文しますか？<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<div class="a">SNS拡散・フォロ爆タブで商品をカートに入れ、カートで希望数量と対象URLを入力してから、注文内容をコピーして運営にDMで送ってください。表示価格は1,000件あたりで、カートの合計は1,000件単位の仮金額です。希望数量に応じた目安金額をカートと注文文に表示し、最終金額はDMで確認いたします。アカウントの凍結・制限のリスクは自己責任となります。</div>
+<div class="a">SNS拡散・フォロ爆タブで商品をカートに入れ、カートで希望数量と対象URLを入力してから、注文内容をコピーして運営にDMで送ってください。表示価格は1,000件あたりで、カートの合計は1,000件単位の仮金額です。希望数量に応じた目安金額をカートと注文文に、目安合計を注文文に表示し、最終金額はDMで確認いたします。アカウントの凍結・制限のリスクは自己責任となります。</div>
 </details>
 </div>
 </section>
@@ -1480,6 +1480,13 @@ if(!item||item.price<=0||qty<=0)return 0;
 var variable=Math.max(0,item.price-300);
 return Math.ceil((variable*qty/1000+300)/100)*100;
 }
+function smmEstimateTotal(){var t=0;smmCartIds().forEach(function(id){t+=smmEstimate(id);});return t;}
+function estimateGrandTotal(){
+var t=cartTotal();
+smmCartIds().forEach(function(id){t-=cart[id].price*cart[id].qty;});
+return t+smmEstimateTotal();
+}
+function moneyLiteEstimateTotal(){return Math.ceil(estimateGrandTotal()*1.2);}
 function smmEstimateText(id){
 var qty=smmDesiredQty(id),estimate=smmEstimate(id);
 if(qty<=0||estimate<=0)return "希望数量を入力すると、目安金額を表示します。表示価格は1,000件あたりです。";
@@ -1653,17 +1660,22 @@ function orderText(){
 var lines=["注文内容"];
 for(var id in cart){var item=cart[id];
 lines.push("・"+item.name+" ×"+item.qty+"（"+(item.price>0?num(item.price)+"円":(item.priceLabel||"要相談"))+"）＝"+(item.price>0?num(item.price*item.qty)+"円":(item.priceLabel||"要相談")));}
-lines.push("合計："+num(cartTotal())+"円");
-lines.push("マネーライト払いの場合（+20%）："+num(moneyLiteTotal())+"円");
 var smmIds=smmCartIds();
 if(smmIds.length>0){
+lines.push("カート合計（仮金額）："+num(cartTotal())+"円");
+lines.push("マネーライト払いの場合（カート仮金額+20%）："+num(moneyLiteTotal())+"円");
 smmIds.forEach(function(sid){
 lines.push("SNS拡散（"+cart[sid].name+"）");
 lines.push("希望数量："+num(smmDesiredQty(sid))+"件");
 lines.push("目安金額：約"+num(smmEstimate(sid))+"円");
 lines.push("対象URL："+smmInputValue(sid,"url").trim());
 });
-lines.push("※SNS拡散の表示価格は1,000件あたりです。上の合計はカート（1,000件単位）の仮金額で、希望数量に応じた目安金額を併記しています。最終金額はDMで確認いたします。");
+lines.push("目安合計：約"+num(estimateGrandTotal())+"円");
+lines.push("マネーライト払いの場合（目安合計+20%）：約"+num(moneyLiteEstimateTotal())+"円");
+lines.push("※SNS拡散の表示価格は1,000件あたりです。カート合計は1,000件単位の仮金額です。目安合計は、希望数量に応じたSNS拡散の目安金額に、その他の商品がある場合はその金額を加えたものです。最終金額はDMで確認いたします。");
+}else{
+lines.push("合計："+num(cartTotal())+"円");
+lines.push("マネーライト払いの場合（+20%）："+num(moneyLiteTotal())+"円");
 }
 return lines.join("\n");
 }
