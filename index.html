@@ -1481,7 +1481,7 @@ html+='<div class="smm-field-box" data-smm-box="'+escapeHtml(id)+'">'
 +'<div class="smm-field-title">'+escapeHtml(item.name)+'</div>'
 +'<div class="field"><label for="'+escapeHtml(qtyId)+'">希望数量（必須）</label>'
 +'<input type="text" id="'+escapeHtml(qtyId)+'" data-smm-input="qty" data-smm-id="'+escapeHtml(id)+'" inputmode="numeric" autocomplete="off" placeholder="例：1000" value="'+escapeHtml(smmInputValue(id,"qty"))+'">'
-+'<p class="field-hint">カートは1,000件単位です。1,000件単位でない数量をご希望の場合、最終金額はDMで確認いたします。</p></div>'
++'<p class="field-hint">カートは1,000件単位です。1,000件単位でない数量をご希望の場合、最終金額はDMで確認いたします。希望数量は最小〜最大100,000件の範囲内で入力してください。</p></div>'
 +'<div class="field"><label for="'+escapeHtml(urlId)+'">対象URL（必須）</label>'
 +'<input type="text" id="'+escapeHtml(urlId)+'" data-smm-input="url" data-smm-id="'+escapeHtml(id)+'" inputmode="url" autocomplete="off" placeholder="例：https://www.instagram.com/アカウント名" value="'+escapeHtml(smmInputValue(id,"url"))+'"></div>'
 +'<p class="smm-field-error" id="'+escapeHtml(errId)+'" hidden></p>'
@@ -1498,12 +1498,20 @@ var errEl=document.getElementById("smm-error-"+id);
 var qty=qtyEl?qtyEl.value.trim():"";
 var url=urlEl?urlEl.value.trim():"";
 var qtyNumber=parseInt(qty.replace(/[,，\s]/g,""),10);
-var qtyOk=/^[0-9,，\s]+$/.test(qty)&&qtyNumber>0;
+var smmIndex=parseInt(id.replace("smm-",""),10);
+var smmItem=(typeof SMM_PRODUCTS!=="undefined"&&SMM_PRODUCTS[smmIndex])?SMM_PRODUCTS[smmIndex]:null;
+var qtyMin=smmItem&&smmItem.min?smmItem.min:1;
+var qtyMax=smmItem&&smmItem.max?smmItem.max:100000;
+var qtyFormatOk=/^[0-9,，\s]+$/.test(qty)&&qtyNumber>0;
+var qtyOk=qtyFormatOk&&qtyNumber>=qtyMin&&qtyNumber<=qtyMax;
 var urlOk=url.length>0&&!/[\s]/.test(url)&&(/^(https?:\/\/)?[^\s]+\.[^\s]+$/.test(url));
 if(qtyEl)qtyEl.setAttribute("aria-invalid",qtyOk?"false":"true");
 if(urlEl)urlEl.setAttribute("aria-invalid",urlOk?"false":"true");
 if(errEl){
 if(!qtyOk&&!urlOk)errEl.textContent="希望数量と対象URLを入力してください。";
+else if(!qtyFormatOk)errEl.textContent="希望数量を数字で入力してください。";
+else if(qtyNumber<qtyMin)errEl.textContent="希望数量は最小"+num(qtyMin)+"件以上で入力してください。";
+else if(qtyNumber>qtyMax)errEl.textContent="希望数量は最大"+num(qtyMax)+"件以下で入力してください。それ以上をご希望の場合はDMでご相談ください。";
 else if(!qtyOk)errEl.textContent="希望数量を数字で入力してください。";
 else if(!urlOk)errEl.textContent="対象URLを入力してください。";
 else errEl.textContent="";
@@ -1638,7 +1646,7 @@ return lines.join("\n");
 document.getElementById("copy-order").addEventListener("click",function(){
 if(cartCount()===0)return;
 if(!validateSmmInputs(true)){
-showToast("SNS拡散の希望数量と対象URLを入力してください");
+showToast("SNS拡散の希望数量（最小〜最大の範囲内）と対象URLを入力してください");
 return;
 }
 var btn=this;
@@ -1877,24 +1885,24 @@ renderSubscriptions();
 
 /* SNS拡散・フォロ爆：Discord自販機の登録商品18件（価格は1,000件あたり） */
 var SMM_PRODUCTS=[
-{cat:"Instagram",name:"Instagram LQいいね",meta:"1日1万件目安・最小100件",guarantee:"減少保証なし",price:400},
-{cat:"Instagram",name:"Instagram HQいいね",meta:"1日1万件目安・最小10件",guarantee:"30日間減少保証",price:400},
-{cat:"Instagram",name:"Instagram HQフォロワー（インド人）",meta:"1日1万人目安・最小10人",guarantee:"30日間減少保証",price:800},
-{cat:"Instagram",name:"Instagramフォロワー",meta:"1日5万人目安・最小100人",guarantee:"30日間減少保証",price:800},
-{cat:"TikTok",name:"TikTok再生回数",meta:"1日100万回目安・最小100回",guarantee:"減少保証なし",price:400},
-{cat:"TikTok",name:"TikTokいいね",meta:"1日2,000件目安・最小50件",guarantee:"減少保証なし",price:400},
-{cat:"TikTok",name:"TikTokいいね（減少保証）",meta:"1日1,000件目安・最小10件",guarantee:"30日間減少保証",price:500},
-{cat:"TikTok",name:"TikTok HQフォロワー（7日間保証）",meta:"1日2万人目安・最小15人",guarantee:"7日間減少保証",price:700},
-{cat:"TikTok",name:"TikTok HQフォロワー（15日間保証）",meta:"1日2万人目安・最小15人",guarantee:"15日間減少保証",price:700},
-{cat:"X",name:"Xインプレッション",meta:"1日300万件目安・最小100件",guarantee:"減少保証なし",price:400},
-{cat:"X",name:"Xいいね",meta:"1日2,000件目安・最小10件",guarantee:"減少保証なし",price:700},
-{cat:"X",name:"Xフォロワー（7日間保証）",meta:"1日1万人目安・最小100人",guarantee:"7日間減少保証",price:1400},
-{cat:"X",name:"Xフォロワー（15日間保証）",meta:"1日1万人目安・最小100人",guarantee:"15日間減少保証",price:1500},
-{cat:"YouTube",name:"YouTubeチャンネル登録者（高速）",meta:"1日2万人目安・最小100人",guarantee:"減少保証なし",price:400},
-{cat:"YouTube",name:"YouTubeチャンネル登録者",meta:"1日5,000人目安・最小100人",guarantee:"減少保証なし",price:400},
-{cat:"YouTube",name:"YouTube高評価",meta:"1日1,000件目安・最小50件",guarantee:"減少保証なし",price:400},
-{cat:"YouTube",name:"YouTube再生回数",meta:"1日1,000回目安・最小200回",guarantee:"減少保証なし",price:600},
-{cat:"YouTube",name:"YouTube再生回数（日本人・1分〜2分視聴）",meta:"1日5,000回目安・最小1,000回",guarantee:"減少保証なし",price:600}
+{cat:"Instagram",name:"Instagram LQいいね",meta:"1日1万件目安・最小100件",guarantee:"減少保証なし",price:400,min:100,max:100000},
+{cat:"Instagram",name:"Instagram HQいいね",meta:"1日1万件目安・最小10件",guarantee:"30日間減少保証",price:400,min:10,max:100000},
+{cat:"Instagram",name:"Instagram HQフォロワー（インド人）",meta:"1日1万人目安・最小10人",guarantee:"30日間減少保証",price:800,min:10,max:100000},
+{cat:"Instagram",name:"Instagramフォロワー",meta:"1日5万人目安・最小100人",guarantee:"30日間減少保証",price:800,min:100,max:100000},
+{cat:"TikTok",name:"TikTok再生回数",meta:"1日100万回目安・最小100回",guarantee:"減少保証なし",price:400,min:100,max:100000},
+{cat:"TikTok",name:"TikTokいいね",meta:"1日2,000件目安・最小50件",guarantee:"減少保証なし",price:400,min:50,max:100000},
+{cat:"TikTok",name:"TikTokいいね（減少保証）",meta:"1日1,000件目安・最小10件",guarantee:"30日間減少保証",price:500,min:10,max:100000},
+{cat:"TikTok",name:"TikTok HQフォロワー（7日間保証）",meta:"1日2万人目安・最小15人",guarantee:"7日間減少保証",price:700,min:15,max:100000},
+{cat:"TikTok",name:"TikTok HQフォロワー（15日間保証）",meta:"1日2万人目安・最小15人",guarantee:"15日間減少保証",price:700,min:15,max:100000},
+{cat:"X",name:"Xインプレッション",meta:"1日300万件目安・最小100件",guarantee:"減少保証なし",price:400,min:100,max:100000},
+{cat:"X",name:"Xいいね",meta:"1日2,000件目安・最小10件",guarantee:"減少保証なし",price:700,min:10,max:100000},
+{cat:"X",name:"Xフォロワー（7日間保証）",meta:"1日1万人目安・最小100人",guarantee:"7日間減少保証",price:1400,min:100,max:100000},
+{cat:"X",name:"Xフォロワー（15日間保証）",meta:"1日1万人目安・最小100人",guarantee:"15日間減少保証",price:1500,min:100,max:100000},
+{cat:"YouTube",name:"YouTubeチャンネル登録者（高速）",meta:"1日2万人目安・最小100人",guarantee:"減少保証なし",price:400,min:100,max:100000},
+{cat:"YouTube",name:"YouTubeチャンネル登録者",meta:"1日5,000人目安・最小100人",guarantee:"減少保証なし",price:400,min:100,max:100000},
+{cat:"YouTube",name:"YouTube高評価",meta:"1日1,000件目安・最小50件",guarantee:"減少保証なし",price:400,min:50,max:100000},
+{cat:"YouTube",name:"YouTube再生回数",meta:"1日1,000回目安・最小200回",guarantee:"減少保証なし",price:600,min:200,max:100000},
+{cat:"YouTube",name:"YouTube再生回数（日本人・1分〜2分視聴）",meta:"1日5,000回目安・最小1,000回",guarantee:"減少保証なし",price:600,min:1000,max:100000}
 ];
 var smmCategory="all";
 function renderSmmProducts(){
