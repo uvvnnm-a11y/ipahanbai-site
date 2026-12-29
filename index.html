@@ -1662,8 +1662,6 @@ for(var id in cart){var item=cart[id];
 lines.push("・"+item.name+" ×"+item.qty+"（"+(item.price>0?num(item.price)+"円":(item.priceLabel||"要相談"))+"）＝"+(item.price>0?num(item.price*item.qty)+"円":(item.priceLabel||"要相談")));}
 var smmIds=smmCartIds();
 if(smmIds.length>0){
-lines.push("カート合計（仮金額）："+num(cartTotal())+"円");
-lines.push("マネーライト払いの場合（カート仮金額+20%）："+num(moneyLiteTotal())+"円");
 smmIds.forEach(function(sid){
 lines.push("SNS拡散（"+cart[sid].name+"）");
 lines.push("希望数量："+num(smmDesiredQty(sid))+"件");
@@ -1672,7 +1670,7 @@ lines.push("対象URL："+smmInputValue(sid,"url").trim());
 });
 lines.push("目安合計：約"+num(estimateGrandTotal())+"円");
 lines.push("マネーライト払いの場合（目安合計+20%）：約"+num(moneyLiteEstimateTotal())+"円");
-lines.push("※SNS拡散の表示価格は1,000件あたりです。カート合計は1,000件単位の仮金額です。目安合計は、希望数量に応じたSNS拡散の目安金額に、その他の商品がある場合はその金額を加えたものです。最終金額はDMで確認いたします。");
+lines.push("※SNS拡散の表示価格は1,000件あたりです。目安合計は、希望数量に応じたSNS拡散の目安金額に、その他の商品がある場合はその金額を加えたものです。最終金額はDMで確認いたします。");
 }else{
 lines.push("合計："+num(cartTotal())+"円");
 lines.push("マネーライト払いの場合（+20%）："+num(moneyLiteTotal())+"円");
