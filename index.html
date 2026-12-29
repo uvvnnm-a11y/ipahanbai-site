@@ -1204,8 +1204,9 @@ opts.push(optionProduct(/1年保証/, "1年保証", 2500));
    「アプリ複製（1種類）」だけに付けられる（仕入れ先・脱獄プロンプト・有料証明書には付けられない） */
 if (["sns・サブスク", "アプリ", "ゲーム", "エミュレータ"].indexOf(p.category) !== -1
 || p.name === "アプリ複製（1種類）") {
-opts.push(optionProduct(/導入サポート/, "導入サポート", 200));
-opts.push(optionProduct(/完全サポート/, "完全サポート", 100));
+/* 導入サポート+200円・完全サポート+100円で固定（自販機と一致させる） */
+opts.push({id: "導入サポート", name: "導入サポート", display: "導入サポート", price: 200});
+opts.push({id: "完全サポート", name: "完全サポート", display: "完全サポート", price: 100});
 }
 if (!isPermanentExcluded(p)) {
 opts.push({id: "permanent-" + p.id, name: "永久更新",
