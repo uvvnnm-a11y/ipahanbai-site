@@ -1136,9 +1136,12 @@ section{margin-top:28px;padding-top:40px}
 </div>
 </div>
 <div class="drawer-foot" id="drawer-foot" hidden>
-<button class="btn primary" type="button" id="copy-order">注文内容をコピー</button>
+<div class="field"><label for="coupon-code">クーポンコード（お持ちの方のみ）</label>
+<input type="text" id="coupon-code" autocomplete="off" placeholder="例：DEV-XXXXXXXXXXXX"></div>
+<button class="btn primary" type="button" id="discord-order">Discordで注文する</button>
+<button class="btn" type="button" id="copy-order">注文内容をコピー</button>
 <a class="btn dark" href="https://discord.gg/6psEP5qZ" target="_blank" rel="noopener">運営にDMで送る</a>
-<p class="note">コピーした注文内容を、運営とのDMに貼って送ってください。<br>サイト内では決済しません。支払いはDMで案内します。</p>
+<p class="note">「Discordで注文する」を押すと、Discordの許可画面のあと、2号店に注文チケットを作成します。サイト内では決済しません。お支払いの案内はチケットに投稿します。<br>うまくいかない場合は、注文内容をコピーして運営とのDMに貼って送ってください。</p>
 </div>
 </aside>
 <div class="mobile-bar">
@@ -1704,6 +1707,46 @@ setTimeout(function(){btn.textContent="注文内容をコピー";},2400);
 .catch(function(){showToast("コピーできませんでした。もう一度お試しください");});
 });
 
+
+
+/* Discord OAuth2注文。商品ID・数量・クーポンだけを送り、価格は公式bot側で再計算する。 */
+document.getElementById("discord-order").addEventListener("click",function(){
+if(cartCount()===0)return;
+if(!validateSmmInputs(true)){
+showToast("SNS拡散の希望数量（最小〜最大の範囲内）と対象URLを入力してください");
+return;
+}
+var btn=this;
+var items=[];
+for(var id in cart)items.push({id:id,qty:cart[id].qty});
+var couponCode=document.getElementById("coupon-code").value.trim();
+var signature=JSON.stringify({items:items,couponCode:couponCode});
+var stored=null;
+try{stored=JSON.parse(sessionStorage.getItem("webOrderKey")||"null");}catch(e){}
+if(!stored||stored.signature!==signature||!stored.key){
+var key=(window.crypto&&crypto.randomUUID)?crypto.randomUUID().replace(/-/g,""):(Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));
+stored={signature:signature,key:key};
+try{sessionStorage.setItem("webOrderKey",JSON.stringify(stored));}catch(e){}
+}
+btn.disabled=true;btn.textContent="Discordへ移動しています…";
+fetch("https://bot-production-ef67d1d6.up.railway.app/api/web-order/start",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({items:items,couponCode:couponCode,idempotencyKey:stored.key})
+}).then(function(res){
+return res.json().catch(function(){return {};}).then(function(data){
+if(!res.ok)throw new Error(data.error||"Discord注文を開始できませんでした。注文内容をコピーして運営にDMで送ってください。");
+return data;
+});
+}).then(function(data){
+if(data.ticketUrl){location.href=data.ticketUrl;return;}
+if(!data.oauthUrl)throw new Error("Discord注文を開始できませんでした。注文内容をコピーして運営にDMで送ってください。");
+location.href="https://bot-production-ef67d1d6.up.railway.app"+data.oauthUrl;
+}).catch(function(err){
+btn.disabled=false;btn.textContent="Discordで注文する";
+showToast(err.message||"Discord注文を開始できませんでした。注文内容をコピーして運営にDMで送ってください。");
+});
+});
 
 /* 商品タブ：IPA / サブスク・課金 / Discord系 / SNS拡散・フォロ爆 */
 var catalogTabs=Array.prototype.slice.call(document.querySelectorAll("[data-catalog-tab]"));
