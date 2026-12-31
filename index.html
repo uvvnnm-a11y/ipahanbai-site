@@ -215,11 +215,11 @@ padding:4px 0 0; min-height:28px; text-decoration:underline; text-underline-offs
 
 .field{margin-top:20px}
 .field label{display:block; font-weight:900; font-size:13.5px; margin-bottom:8px}
-.field input[type="text"],.field textarea{
+.field input[type="text"],.field textarea,.field select{
 width:100%; font:inherit; font-size:15px; color:var(--ink); background:var(--bg);
 border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; min-height:48px}
 .field textarea{min-height:76px; resize:vertical}
-.field input:focus,.field textarea:focus{outline:2px solid var(--accent-deep); outline-offset:1px; border-color:transparent}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--accent-deep); outline-offset:1px; border-color:transparent}
 .smm-fields{margin-top:6px}
 .smm-field-box{margin-top:18px; padding:16px; border:1.5px solid var(--line); border-radius:14px; background:var(--card2)}
 .smm-field-box .smm-field-title{font-weight:900; font-size:14.5px; line-height:1.5}
@@ -339,7 +339,7 @@ header{backdrop-filter:none;background:var(--bg)}
 .hero{padding:56px 0 48px}
 .summary,.product,.point,.step,details,.review-form,.final{border-radius:var(--radius);border-width:1px;box-shadow:var(--shadow)}
 .final{box-shadow:none}
-.btn,.chip,.add-btn,.cart-btn,.product-search,.field input[type="text"],.field textarea,.pay-option .box,.star-btn{border-radius:var(--radius-s)}
+.btn,.chip,.add-btn,.cart-btn,.product-search,.field input[type="text"],.field textarea,.field select,.pay-option .box,.star-btn{border-radius:var(--radius-s)}
 .brand .mark,.product .cat,.point .ico{border-radius:8px}
 .product .cat,.price,footer,.review-card .rc-label{font-family:inherit;letter-spacing:.02em;text-transform:none}
 .price,.totals,.summary-row .v{font-variant-numeric:tabular-nums}
@@ -580,7 +580,7 @@ section{padding-top:36px;margin-top:20px}
 summary{padding:15px 16px;font-size:15px;min-height:54px;gap:10px}
 details .a{padding:0 16px 18px;font-size:14px;line-height:1.75}
 .review-form{padding:18px}
-.field input[type="text"],.field textarea{font-size:16px;min-height:52px;padding:13px 14px}
+.field input[type="text"],.field textarea,.field select{font-size:16px;min-height:52px;padding:13px 14px}
 .star-row{gap:6px}
 .star-btn{flex:1 1 0;width:auto;height:56px;min-height:56px;font-size:24px}
 .review-actions .btn{min-height:52px;padding:13px 12px;font-size:15px}
@@ -989,7 +989,7 @@ section{margin-top:28px;padding-top:40px}
 </article>
 <article class="step">
 <h3>Discordで注文する</h3>
-<p>カートを開いて「Discordで注文する」を押してください。Discordの許可画面のあと、2号店に注文チケットを作成します。本店・2号店どちらもご利用いただけます（本店：<a href="https://discord.gg/Ye52qUStRq" target="_blank" rel="noopener">https://discord.gg/Ye52qUStRq</a>／2号店：<a href="https://discord.gg/8RkG4Ycs2m" target="_blank" rel="noopener">https://discord.gg/8RkG4Ycs2m</a>）。</p>
+<p>カートを開いて、本店・2号店のどちらに注文チケットを作成するか選び、「Discordで注文する」を押してください。Discordの許可画面のあと、選んだ店に注文チケットを作成します（本店：<a href="https://discord.gg/Ye52qUStRq" target="_blank" rel="noopener">https://discord.gg/Ye52qUStRq</a>／2号店：<a href="https://discord.gg/8RkG4Ycs2m" target="_blank" rel="noopener">https://discord.gg/8RkG4Ycs2m</a>）。</p>
 </article>
 <article class="step">
 <h3>DMでも注文できます</h3>
@@ -1139,12 +1139,14 @@ section{margin-top:28px;padding-top:40px}
 </div>
 </div>
 <div class="drawer-foot" id="drawer-foot" hidden>
+<div class="field"><label for="order-store">注文チケットを作成する店</label>
+<select id="order-store"><option value="main">本店</option><option value="second" selected>2号店</option></select></div>
 <div class="field"><label for="coupon-code">クーポンコード（お持ちの方のみ）</label>
 <input type="text" id="coupon-code" autocomplete="off" placeholder="例：DEV-XXXXXXXXXXXX"></div>
 <button class="btn primary" type="button" id="discord-order">Discordで注文する</button>
 <button class="btn" type="button" id="copy-order">注文内容をコピー</button>
 <a class="btn dark" href="https://discord.gg/6psEP5qZ" target="_blank" rel="noopener">運営にDMで送る</a>
-<p class="note">「Discordで注文する」を押すと、Discordの許可画面のあと、2号店に注文チケットを作成します。本店・2号店どちらもご利用いただけます。サイト内では決済しません。お支払いの案内はチケットに投稿します。<br>DMでもご注文いただけます。その場合は、注文内容をコピーして運営とのDMに貼って送ってください。</p>
+<p class="note">「Discordで注文する」を押すと、Discordの許可画面のあと、選んだ店（本店／2号店）に注文チケットを作成します。選んだ店に参加していない場合は、その店の招待リンクを表示します。サイト内では決済しません。お支払いの案内はチケットに投稿します。<br>DMでもご注文いただけます。その場合は、注文内容をコピーして運営とのDMに貼って送ってください。</p>
 </div>
 </aside>
 <div class="mobile-bar">
@@ -1688,7 +1690,8 @@ if(errEl)errEl.hidden=true;
 if(key==="qty")updateSmmEstimate(id);
 });
 function orderText(){
-var lines=["注文内容"];
+var storeEl=document.getElementById("order-store");
+var lines=["注文内容","注文チケット希望："+(storeEl&&storeEl.value==="main"?"本店":"2号店")];
 for(var id in cart){var item=cart[id];
 lines.push("・"+item.name+" ×"+item.qty+"（"+(item.price>0?num(item.price)+"円":(item.priceLabel||"要相談"))+"）＝"+(item.price>0?num(item.price*item.qty)+"円":(item.priceLabel||"要相談")));}
 var smmIds=smmCartIds();
@@ -1749,7 +1752,8 @@ if(id.indexOf("smm-")===0){row.smmQty=smmDesiredQty(id);row.smmUrl=smmInputValue
 items.push(row);
 }
 var couponCode=document.getElementById("coupon-code").value.trim();
-var signature=JSON.stringify({items:items,couponCode:couponCode});
+var store=document.getElementById("order-store").value==="main"?"main":"second";
+var signature=JSON.stringify({items:items,couponCode:couponCode,store:store});
 var stored=null;
 try{stored=JSON.parse(sessionStorage.getItem("webOrderKey")||"null");}catch(e){}
 if(!stored||stored.signature!==signature||!stored.key){
@@ -1761,7 +1765,7 @@ btn.disabled=true;btn.textContent="Discordへ移動しています…";
 fetch("https://bot-production-ef67d1d6.up.railway.app/api/web-order/start",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
-body:JSON.stringify({items:items,couponCode:couponCode,idempotencyKey:stored.key})
+body:JSON.stringify({items:items,couponCode:couponCode,store:store,idempotencyKey:stored.key})
 }).then(function(res){
 return res.json().catch(function(){return {};}).then(function(data){
 if(!res.ok)throw new Error(data.error||"Discord注文を開始できませんでした。注文内容をコピーして運営にDMで送ってください。");
