@@ -237,8 +237,10 @@ font-weight:900; font-size:14.5px; line-height:1.45}
 .pay-option input:focus-visible +.box{outline:2px solid var(--accent-deep); outline-offset:2px}
 
 .totals{margin-top:22px; border-top:1px solid var(--line); padding-top:16px; display:grid; gap:7px; font-size:14.5px}
-.totals .row{display:flex; justify-content:space-between; color:var(--muted); font-weight:700}
+.totals .row{display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-weight:700}
+.totals .row span:last-child{text-align:right}
 .totals .row.grand{color:var(--ink); font-weight:900; font-size:19px; margin-top:4px}
+.totals-note{margin:2px 0 0; color:var(--muted); font-size:12.5px; line-height:1.6; font-weight:700}
 .drawer-foot{border-top:1px solid var(--line);
 padding:18px 22px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
 display:grid; gap:10px; background:var(--card)}
@@ -1132,7 +1134,8 @@ section{margin-top:28px;padding-top:40px}
 <div id="cart-items"></div>
 <div class="smm-fields" id="smm-fields"></div>
 <div class="totals"><div class="row grand"><span>合計</span><span id="cart-total">0円</span></div>
-<div class="row"><span>マネーライト払い（+20%）</span><span id="cart-total-moneylite">0円</span></div></div>
+<div class="row"><span>マネーライト払い（+20%）</span><span id="cart-total-moneylite">0円</span></div>
+<p class="totals-note" id="cart-consult-note" hidden>※要相談商品の価格は含まれていません。0円ではありません。価格はチケットで見積もり後に確定します。</p></div>
 </div>
 </div>
 <div class="drawer-foot" id="drawer-foot" hidden>
@@ -1478,6 +1481,9 @@ var smmInputs = {};
 function cartCount(){var n=0;for(var id in cart)n+=cart[id].qty;return n;}
 function cartTotal(){var s=0;for(var id in cart)s+=cart[id].price*cart[id].qty;return s;}
 function moneyLiteTotal(){return Math.ceil(cartTotal()*1.2);}
+/* 要相談商品（価格0円・「無料」表示ではないもの）がカートにあるか。
+   合計0円と誤解されないよう、合計欄と注文文で要相談として出すために使う。 */
+function cartHasConsult(){for(var id in cart){if(cart[id].price===0&&cart[id].priceLabel!=="無料")return true;}return false;}
 function smmCartIds(){var ids=[];for(var id in cart){if(id.indexOf("smm-")===0)ids.push(id);}return ids;}
 function smmInputValue(id,key){
 var entry=smmInputs[id];
@@ -1586,8 +1592,18 @@ html+='<div class="cart-item"><div class="info"><div class="name">'+escapeHtml(i
 +'<div class="line-total">'+(item.price>0?num(item.price*item.qty)+"円":(item.priceLabel||"要相談"))+'</div></div>';}
 document.getElementById("cart-items").innerHTML=html;
 renderSmmFields();
-document.getElementById("cart-total").textContent=num(cartTotal())+"円";
+var hasConsult=cartHasConsult(),totalNow=cartTotal();
+if(hasConsult&&totalNow===0){
+document.getElementById("cart-total").textContent="要相談（価格はチケットで見積もり後に確定）";
+document.getElementById("cart-total-moneylite").textContent="要相談";
+}else if(hasConsult){
+document.getElementById("cart-total").textContent=num(totalNow)+"円＋要相談";
+document.getElementById("cart-total-moneylite").textContent=num(moneyLiteTotal())+"円＋要相談";
+}else{
+document.getElementById("cart-total").textContent=num(totalNow)+"円";
 document.getElementById("cart-total-moneylite").textContent=num(moneyLiteTotal())+"円";
+}
+document.getElementById("cart-consult-note").hidden=!hasConsult;
 if(typeof syncDiscordButtons==="function")syncDiscordButtons();
 }
 function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").classList.add("open");document.getElementById("drawer").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
@@ -1683,9 +1699,18 @@ lines.push("希望数量："+num(smmDesiredQty(sid))+"件");
 lines.push("目安金額：約"+num(smmEstimate(sid))+"円");
 lines.push("対象URL："+smmInputValue(sid,"url").trim());
 });
-lines.push("目安合計：約"+num(estimateGrandTotal())+"円");
-lines.push("マネーライト払いの場合（目安合計+20%）：約"+num(moneyLiteEstimateTotal())+"円");
+lines.push("目安合計：約"+num(estimateGrandTotal())+"円"+(cartHasConsult()?"＋要相談":""));
+lines.push("マネーライト払いの場合（目安合計+20%）：約"+num(moneyLiteEstimateTotal())+"円"+(cartHasConsult()?"＋要相談":""));
 lines.push("※SNS拡散の表示価格は1,000件あたりです。目安合計は、希望数量に応じたSNS拡散の目安金額に、その他の商品がある場合はその金額を加えたものです。最終金額は注文チケットまたはDMで確認いたします。");
+if(cartHasConsult())lines.push("※要相談商品の価格は含まれていません。0円ではありません。価格はチケットで見積もり後に確定します。");
+}else if(cartHasConsult()&&cartTotal()===0){
+lines.push("合計：要相談（価格はチケットで見積もり後に確定）");
+lines.push("マネーライト払いの場合（+20%）：要相談");
+lines.push("※要相談商品の価格は含まれていません。0円ではありません。価格はチケットで見積もり後に確定します。");
+}else if(cartHasConsult()){
+lines.push("合計："+num(cartTotal())+"円＋要相談");
+lines.push("マネーライト払いの場合（+20%）："+num(moneyLiteTotal())+"円＋要相談");
+lines.push("※要相談商品の価格は含まれていません。0円ではありません。価格はチケットで見積もり後に確定します。");
 }else{
 lines.push("合計："+num(cartTotal())+"円");
 lines.push("マネーライト払いの場合（+20%）："+num(moneyLiteTotal())+"円");
