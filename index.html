@@ -398,6 +398,8 @@ box-shadow:inset 0 0 0 3px var(--card)}
 .filter-group{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:start}
 .filter-label{font-weight:900;font-size:14px;padding-top:10px}
 .chip .chip-count{font-size:12px;font-weight:700;opacity:.78;margin-left:5px;font-variant-numeric:tabular-nums}
+.discord-search{margin-left:0;max-width:420px;width:100%}
+.discord-stock-note{margin:0 2px 18px}
 .account-card h3{font-size:19px;overflow-wrap:anywhere}
 .account-card .meta{font-size:13.5px}
 .discord-subtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 24px;padding:6px;
@@ -828,11 +830,20 @@ section{margin-top:28px;padding-top:40px}
 
 <div id="panel-discord-account" role="tabpanel" aria-labelledby="subtab-discord-account">
 <div class="panel-head"><h3>Discord垢</h3>
-<p>全393件。分類・価格で絞り込み、安い順・作成年度順（古い方から）で並び替えられます。ID・作成年・販売価格を確認して、気になる垢をカートに入れてください。手数料込みの価格です。</p>
+<p>全393件。ID検索・作成年・条件・価格帯で絞り込み、価格順・作成年度順（古い方から）で並び替えられます。ID・作成年・販売価格を確認して、気になる垢をカートに入れてください。手数料込みの価格です。</p>
+<p class="products-note discord-stock-note"><strong>最終確認：2026年12月31日 06:57</strong>　表示されている垢でも売り切れている場合があります。在庫はチケットで確認してください。</p>
 </div>
 <div class="discord-filters">
 <div class="filter-group">
-<span class="filter-label" id="discord-type-label">分類</span>
+<label class="filter-label" for="discord-search">ID検索</label>
+<input class="product-search discord-search" type="search" id="discord-search" placeholder="IDの一部で検索（例：ab）" aria-label="Discord垢IDの一部で検索" autocomplete="off">
+</div>
+<div class="filter-group">
+<span class="filter-label" id="discord-year-label">作成年</span>
+<div class="filters" id="discord-year-filters" role="group" aria-labelledby="discord-year-label"></div>
+</div>
+<div class="filter-group">
+<span class="filter-label" id="discord-type-label">条件</span>
 <div class="filters" id="discord-type-filters" role="group" aria-labelledby="discord-type-label"></div>
 </div>
 <div class="filter-group">
@@ -846,7 +857,8 @@ section{margin-top:28px;padding-top:40px}
 <div class="filter-group">
 <span class="filter-label" id="discord-sort-label">並び替え</span>
 <div class="filters" id="discord-sort-filters" role="group" aria-labelledby="discord-sort-label">
-<button type="button" class="chip active" data-discord-sort="price" aria-pressed="true">安い順</button>
+<button type="button" class="chip active" data-discord-sort="price" aria-pressed="true">価格順（安い順）</button>
+<button type="button" class="chip" data-discord-sort="price-desc" aria-pressed="false">価格順（高い順）</button>
 <button type="button" class="chip" data-discord-sort="year" aria-pressed="false">作成年度順（古い方から）</button>
 </div>
 </div>
@@ -1979,11 +1991,19 @@ var DISCORD_ACCOUNTS=[{"id":"afhb","sell":2100,"year":"2026年","type":"other"},
 DISCORD_ACCOUNTS.forEach(function(account,index){account.index=index;});
 var DISCORD_TYPES=[
 {id:"all",label:"すべて",detail:""},
-{id:"small",label:"小さい英字",detail:"acemnorsuvwxzだけ"},
 {id:"semi",label:"セミ3桁",detail:"_と.入り"},
-{id:"same",label:"同じ文字あり",detail:"4文字ID"},
-{id:"other",label:"それ以外",detail:""}
+{id:"same",label:"同じ文字あり",detail:"英字の重なり"},
+{id:"digits",label:"数字3つ",detail:"数字を3つ含む"},
+{id:"small",label:"小さい文字だけ",detail:"acemnorsuvwxzだけ"},
+{id:"old",label:"2020年以前",detail:""},
+{id:"other",label:"それ以外",detail:"条件なし"}
 ];
+var DISCORD_YEARS=["all"].concat(Array.from(new Set(DISCORD_ACCOUNTS.map(function(a){return a.year;}))).sort(function(a,b){
+var av=parseInt(a,10),bv=parseInt(b,10);
+if(isNaN(av))return 1;
+if(isNaN(bv))return -1;
+return av-bv;
+}));
 var DISCORD_PRICES=[
 {id:"all",label:"すべて"},
 {id:"under",label:"5,000円以下"},
@@ -1995,13 +2015,13 @@ var DISCORD_BANDS=[
 {id:"2600-3500",label:"2,600〜3,500円",min:2600,max:3500},
 {id:"3600-5000",label:"3,600〜5,000円",min:3600,max:5000}
 ];
-var discordState={type:"all",price:"all",band:"all",sort:"price",limit:60};
+var discordState={query:"",type:"all",year:"all",price:"all",band:"all",sort:"price",limit:60};
 function discordYearValue(account){
 var year=parseInt(account.year,10);
 return isNaN(year)?Infinity:year;
 }
 function discordSortLabel(sort){
-return sort==="year"?"作成年度順（古い方から）":"安い順";
+return sort==="year"?"作成年度順（古い方から）":sort==="price-desc"?"価格順（高い順）":"価格順（安い順）";
 }
 function discordBand(id){return DISCORD_BANDS.filter(function(b){return b.id===id;})[0];}
 function discordTypeLabel(id){
@@ -2009,44 +2029,64 @@ var found=DISCORD_TYPES.filter(function(t){return t.id===id;})[0];
 return found?found.label:id;
 }
 function discordHasSameChar(id){
-if(id.length!==4)return false;
-for(var i=0;i<id.length;i++)for(var j=i+1;j<id.length;j++)if(id[i]===id[j])return true;
+var letters=id.split("").filter(function(ch){return /[a-z]/i.test(ch);});
+for(var i=0;i<letters.length;i++)for(var j=i+1;j<letters.length;j++)if(letters[i]===letters[j])return true;
 return false;
 }
-function discordMatches(account,type,price,band){
-if(type==="same"){if(!discordHasSameChar(account.id))return false;}
-else if(type!=="all"&&account.type!==type)return false;
-if(price==="all")return true;
-if(price==="under"){
+function discordHasCondition(account,type){
+var id=account.id;
+if(type==="semi")return /[_.]/.test(id);
+if(type==="same")return discordHasSameChar(id);
+if(type==="digits")return (id.match(/\d/g)||[]).length>=3;
+if(type==="small")return /^[acemnorsuvwxz]+$/.test(id);
+if(type==="old")return discordYearValue(account)<=2020;
+if(type==="other")return !["semi","same","digits","small","old"].some(function(condition){
+return discordHasCondition(account,condition);
+});
+return true;
+}
+function discordMatches(account,state){
+var query=(state.query||"").trim().toLowerCase();
+if(query&&account.id.toLowerCase().indexOf(query)===-1)return false;
+if(state.year!=="all"&&account.year!==state.year)return false;
+if(state.type!=="all"&&!discordHasCondition(account,state.type))return false;
+if(state.price==="all")return true;
+if(state.price==="under"){
 if(account.sell>5000)return false;
-var b=discordBand(band);
+var b=discordBand(state.band);
 return account.sell>=b.min&&account.sell<=b.max;
 }
 return account.sell>5000;
 }
-function discordCount(type,price,band){
-return DISCORD_ACCOUNTS.filter(function(a){return discordMatches(a,type,price,band);}).length;
+function discordCount(overrides){
+var state=Object.assign({},discordState,overrides||{});
+return DISCORD_ACCOUNTS.filter(function(a){return discordMatches(a,state);}).length;
 }
 function discordChip(group,value,label,count,active){
 return '<button type="button" class="chip'+(active?" active":"")+'" data-discord-'+group+'="'+escapeHtml(value)+'" aria-pressed="'+active+'">'
 +escapeHtml(label)+'<span class="chip-count">'+num(count)+'件</span></button>';
 }
 function renderDiscordFilters(){
+document.getElementById("discord-year-filters").innerHTML=DISCORD_YEARS.map(function(year){
+return discordChip("year",year,year==="all"?"すべて":year,
+discordCount({year:year}),
+discordState.year===year);
+}).join("");
 document.getElementById("discord-type-filters").innerHTML=DISCORD_TYPES.map(function(type){
 var label=type.detail?type.label+"（"+type.detail+"）":type.label;
 return discordChip("type",type.id,label,
-discordCount(type.id,discordState.price,discordState.band),
+discordCount({type:type.id}),
 discordState.type===type.id);
 }).join("");
 document.getElementById("discord-price-filters").innerHTML=DISCORD_PRICES.map(function(price){
 return discordChip("price",price.id,price.label,
-discordCount(discordState.type,price.id,"all"),
+discordCount({price:price.id,band:"all"}),
 discordState.price===price.id);
 }).join("");
 document.getElementById("discord-band-group").hidden=discordState.price!=="under";
 document.getElementById("discord-band-filters").innerHTML=DISCORD_BANDS.map(function(band){
 return discordChip("band",band.id,band.label,
-discordCount(discordState.type,"under",band.id),
+discordCount({price:"under",band:band.id}),
 discordState.band===band.id);
 }).join("");
 document.querySelectorAll("[data-discord-sort]").forEach(function(btn){
@@ -2066,13 +2106,17 @@ btn.classList.toggle("added",inCart);
 function renderDiscord(){
 renderDiscordFilters();
 var list=DISCORD_ACCOUNTS.filter(function(a){
-return discordMatches(a,discordState.type,discordState.price,discordState.band);
+return discordMatches(a,discordState);
 });
 list.sort(function(a,b){
 if(discordState.sort==="year"){
 var yearDiff=discordYearValue(a)-discordYearValue(b);
 if(yearDiff)return yearDiff;
 if(a.sell!==b.sell)return a.sell-b.sell;
+}else if(discordState.sort==="price-desc"){
+if(a.sell!==b.sell)return b.sell-a.sell;
+var descYearDiff=discordYearValue(a)-discordYearValue(b);
+if(descYearDiff)return descYearDiff;
 }else{
 if(a.sell!==b.sell)return a.sell-b.sell;
 var priceYearDiff=discordYearValue(a)-discordYearValue(b);
@@ -2085,8 +2129,10 @@ var priceLabel=discordState.price==="all"?"全価格"
 :discordState.price==="under"
 ?(discordState.band==="all"?"5,000円以下":discordBand(discordState.band).label)
 :"5,000円超";
+var queryLabel=discordState.query.trim()?"「"+discordState.query.trim()+"」を含む・":"";
+var yearLabel=discordState.year==="all"?"全作成年":discordState.year;
 document.getElementById("discord-count").textContent=
-discordTypeLabel(discordState.type)+"・"+priceLabel+"・"+discordSortLabel(discordState.sort)+"："+num(list.length)+"件"
+queryLabel+yearLabel+"・"+discordTypeLabel(discordState.type)+"・"+priceLabel+"・"+discordSortLabel(discordState.sort)+"："+num(list.length)+"件"
 +(visible.length<list.length?"（"+num(visible.length)+"件を表示中）":"");
 document.getElementById("discord-grid").innerHTML=visible.length?visible.map(function(account){
 var cartId="discord-account-"+account.index;
@@ -2100,7 +2146,7 @@ return '<article class="product account-card">'
 +'<button type="button" class="add-btn'+(inCart?" added":"")+'" data-cart-add="'+cartId+'" data-discord-add="'+cartId+'" data-cart-name="'+escapeHtml(cartName)+'" data-cart-price="'+account.sell+'" aria-label="'+escapeHtml(cartName)+'をカートに追加"'+(inCart?" disabled":"")+'>'+(inCart?"カート済み":"カートに追加")+'</button>'
 +'</div></article>';
 }).join("")
-:'<div class="products-empty">この条件のDiscord垢はありません。分類や価格を変えてみてください。</div>';
+:'<div class="products-empty">この条件のDiscord垢はありません。ID検索・作成年・条件・価格帯を変えてみてください。</div>';
 var more=document.getElementById("discord-more");
 more.hidden=visible.length>=list.length;
 more.textContent="もっと表示する（残り"+num(list.length-visible.length)+"件）";
@@ -2111,6 +2157,13 @@ if(key==="price"&&value!=="under")discordState.band="all";
 discordState.limit=60;
 renderDiscord();
 }
+document.getElementById("discord-search").addEventListener("input",function(e){
+setDiscordFilter("query",e.target.value);
+});
+document.getElementById("discord-year-filters").addEventListener("click",function(e){
+var btn=e.target.closest?e.target.closest("[data-discord-year]"):null;
+if(btn)setDiscordFilter("year",btn.getAttribute("data-discord-year"));
+});
 document.getElementById("discord-type-filters").addEventListener("click",function(e){
 var btn=e.target.closest?e.target.closest("[data-discord-type]"):null;
 if(btn)setDiscordFilter("type",btn.getAttribute("data-discord-type"));
