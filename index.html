@@ -930,7 +930,7 @@ section{margin-top:28px;padding-top:40px}
 <a class="btn" href="https://discord.gg/JVQyRG7R" target="_blank" rel="noopener">運営にDM</a>
 </div>
 <p class="invite-note">ご購入は、カートの「Discordで注文する」から注文チケットを作成する方法がおすすめです。注文内容をコピーして運営にDMで送る方法でもご注文いただけます。</p>
-<p class="hero-proof">取引実績 <b id="jisseki-count">133件+</b></p>
+<p class="hero-proof">取引実績 <b id="jisseki-count">134件+</b></p>
 </div>
 
 <aside class="summary" aria-label="料金の目安">
@@ -1445,7 +1445,7 @@ var consults = [{id:"ipa-consult",name:"IPA作成",category:"サービス",price
 .filter(function(c){ return !products.some(function(x){ return x.name === c.name;});});
 productState.products = normalizeProducts(products).concat(consults);
 renderProducts();
-/* 実績数は自販機APIから自動更新（取得できない時は133件+のまま） */
+/* 実績数は自販機APIから自動更新（取得できない時は134件+のまま） */
 var jissekiEl = document.getElementById("jisseki-count");
 if (jissekiEl && data.jisseki && isFinite(data.jisseki.count) && data.jisseki.count > 0) {
 jissekiEl.textContent = Math.floor(data.jisseki.count) + "件+";
