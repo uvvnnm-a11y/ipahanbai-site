@@ -905,15 +905,14 @@ section{margin-top:28px;padding-top:40px}
 
 <div id="panel-smm" role="tabpanel" aria-labelledby="tab-smm" hidden>
 <div class="panel-head"><h3>SNS拡散・フォロ爆</h3>
-<p>Instagram・TikTok・X・YouTubeのフォロワー、いいね、再生回数などを増やすサービスです。分類ボタンで絞り込めます。カートは1,000件単位です。</p>
+<p>Instagram・TikTok・Xのフォロワー、いいねなどを増やすサービスです。分類ボタンで絞り込めます。カートは1,000件単位です。</p>
 </div>
 <p class="catalog-notice"><strong>ご注文時は、カートで希望数量と対象URLを入力してください。</strong>表示価格は1,000件あたりで、カートの合計は1,000件単位の仮金額です。希望数量に応じた目安金額をカートと注文文に、目安合計を注文文に表示します。最終金額は注文チケットまたはDMで確認いたします。フォロワー等の購入は各SNSの規約に触れる場合があり、アカウントの凍結・制限のリスクは自己責任となります。対象URLの入力間違いや、購入後のID変更・削除による不達は補償対象外です。減少保証ありの商品は、保証期間内に減った分を補充申請できます。マネーライトは＋20%です。</p>
 <div class="filters cat-filters" id="smm-cat-filters" role="group" aria-label="SNS拡散・フォロ爆の分類">
-<button type="button" class="chip active" data-smm-cat="all" aria-pressed="true">すべて<span class="chip-count" data-smm-count="all">18件</span></button>
+<button type="button" class="chip active" data-smm-cat="all" aria-pressed="true">すべて<span class="chip-count" data-smm-count="all">13件</span></button>
 <button type="button" class="chip" data-smm-cat="Instagram" aria-pressed="false">Instagram<span class="chip-count" data-smm-count="Instagram">4件</span></button>
 <button type="button" class="chip" data-smm-cat="TikTok" aria-pressed="false">TikTok<span class="chip-count" data-smm-count="TikTok">5件</span></button>
 <button type="button" class="chip" data-smm-cat="X" aria-pressed="false">X<span class="chip-count" data-smm-count="X">4件</span></button>
-<button type="button" class="chip" data-smm-cat="YouTube" aria-pressed="false">YouTube<span class="chip-count" data-smm-count="YouTube">5件</span></button>
 </div>
 <p class="products-count" id="smm-products-count" aria-live="polite"></p>
 <div class="products" id="smm-grid"></div>
@@ -2005,7 +2004,7 @@ renderSubscriptions();
 });
 
 
-/* SNS拡散・フォロ爆：Discord自販機の登録商品18件（価格は1,000件あたり） */
+/* SNS拡散・フォロ爆：登録商品13件（価格は1,000件あたり） */
 var SMM_PRODUCTS=[
 {cat:"Instagram",name:"Instagram LQいいね",meta:"1日1万件目安・最小100件",guarantee:"減少保証なし",price:400,min:100,max:100000},
 {cat:"Instagram",name:"Instagram HQいいね",meta:"1日1万件目安・最小10件",guarantee:"30日間減少保証",price:400,min:10,max:100000},
@@ -2019,12 +2018,7 @@ var SMM_PRODUCTS=[
 {cat:"X",name:"Xインプレッション",meta:"1日300万件目安・最小100件",guarantee:"減少保証なし",price:400,min:100,max:100000},
 {cat:"X",name:"Xいいね",meta:"1日2,000件目安・最小10件",guarantee:"減少保証なし",price:700,min:10,max:100000},
 {cat:"X",name:"Xフォロワー（7日間保証）",meta:"1日1万人目安・最小100人",guarantee:"7日間減少保証",price:1400,min:100,max:100000},
-{cat:"X",name:"Xフォロワー（15日間保証）",meta:"1日1万人目安・最小100人",guarantee:"15日間減少保証",price:1500,min:100,max:100000},
-{cat:"YouTube",name:"YouTubeチャンネル登録者（高速）",meta:"1日2万人目安・最小100人",guarantee:"減少保証なし",price:400,min:100,max:100000},
-{cat:"YouTube",name:"YouTubeチャンネル登録者",meta:"1日5,000人目安・最小100人",guarantee:"減少保証なし",price:400,min:100,max:100000},
-{cat:"YouTube",name:"YouTube高評価",meta:"1日1,000件目安・最小50件",guarantee:"減少保証なし",price:400,min:50,max:100000},
-{cat:"YouTube",name:"YouTube再生回数",meta:"1日1,000回目安・最小200回",guarantee:"減少保証なし",price:600,min:200,max:100000},
-{cat:"YouTube",name:"YouTube再生回数（日本人・1分〜2分視聴）",meta:"1日5,000回目安・最小1,000回",guarantee:"減少保証なし",price:600,min:1000,max:100000}
+{cat:"X",name:"Xフォロワー（15日間保証）",meta:"1日1万人目安・最小100人",guarantee:"15日間減少保証",price:1500,min:100,max:100000}
 ];
 var smmCategory="all";
 function renderSmmProducts(){
